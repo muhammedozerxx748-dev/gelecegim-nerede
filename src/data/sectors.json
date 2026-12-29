@@ -1,0 +1,8 @@
+[
+  { "id": "yazilim-teknoloji", "slug": "yazilim-teknoloji", "name": "Yazılım & Teknoloji", "filterLabel": "Yazılım & Teknoloji", "colorToken": "--brand-blue", "icon": "code" },
+  { "id": "saglik-tip", "slug": "saglik-tip", "name": "Sağlık & Tıp", "filterLabel": "Tıp & Sağlık", "colorToken": "--brand-coral", "icon": "heart" },
+  { "id": "tasarim-sanat", "slug": "tasarim-sanat", "name": "Tasarım & Sanat", "filterLabel": "Tasarım & Sanat", "colorToken": "--chart-orange", "icon": "pen" },
+  { "id": "hukuk", "slug": "hukuk", "name": "Hukuk", "filterLabel": "Hukuk", "colorToken": "--brand-teal", "icon": "scale" },
+  { "id": "muhendislik", "slug": "muhendislik", "name": "Mühendislik", "filterLabel": "Mühendislik", "colorToken": "--chart-purple", "icon": "cog" },
+  { "id": "girisimcilik", "slug": "girisimcilik", "name": "Girişimcilik", "filterLabel": "Girişimcilik", "colorToken": "--slate-600", "icon": "rocket" }
+]

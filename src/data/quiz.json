@@ -1,0 +1,80 @@
+{
+  "title": "Bana Hangi Alan Uyar?",
+  "intro": "6 kısa soruyu yanıtla, ilgi alanlarına en yakın sektörü ve izlemen gereken röportajları görelim. Doğru ya da yanlış cevap yok.",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Boş zamanında en çok ne yapmaktan keyif alırsın?",
+      "options": [
+        { "label": "Bilgisayarda bir şeyler kurcalamak, oyun ya da uygulama denemek", "scores": { "yazilim-teknoloji": 2, "muhendislik": 1 } },
+        { "label": "Çizim yapmak, tasarlamak, fotoğraf çekmek", "scores": { "tasarim-sanat": 2 } },
+        { "label": "İnsanlara yardım etmek, gönüllü işlerde yer almak", "scores": { "saglik-tip": 2, "hukuk": 1 } },
+        { "label": "Tartışmak, münazaraya katılmak", "scores": { "hukuk": 2, "girisimcilik": 1 } },
+        { "label": "Bir şeyler satmak ya da etkinlik organize etmek", "scores": { "girisimcilik": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "Hangi ders sana daha çok hitap ediyor?",
+      "options": [
+        { "label": "Matematik ve Fizik", "scores": { "muhendislik": 2, "yazilim-teknoloji": 1 } },
+        { "label": "Biyoloji ve Kimya", "scores": { "saglik-tip": 2 } },
+        { "label": "Görsel Sanatlar", "scores": { "tasarim-sanat": 2 } },
+        { "label": "Edebiyat ve Tarih", "scores": { "hukuk": 2 } },
+        { "label": "Bilişim Teknolojileri", "scores": { "yazilim-teknoloji": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Bir grup projesinde genellikle hangi rolü üstlenirsin?",
+      "options": [
+        { "label": "Ekibi yönlendiren lider", "scores": { "girisimcilik": 2, "hukuk": 1 } },
+        { "label": "Teknik problemi çözen kişi", "scores": { "muhendislik": 2, "yazilim-teknoloji": 1 } },
+        { "label": "Sunumu ve görselleri hazırlayan", "scores": { "tasarim-sanat": 2 } },
+        { "label": "Herkesi dinleyen ve destekleyen", "scores": { "saglik-tip": 2 } },
+        { "label": "Kuralları ve görev dağılımını netleştiren", "scores": { "hukuk": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "Kendini hangi çalışma ortamında hayal ediyorsun?",
+      "options": [
+        { "label": "Hastane veya laboratuvar", "scores": { "saglik-tip": 2 } },
+        { "label": "Bilgisayar başında, teknoloji ofisinde", "scores": { "yazilim-teknoloji": 2 } },
+        { "label": "Atölye ya da tasarım stüdyosu", "scores": { "tasarim-sanat": 2 } },
+        { "label": "Sahada, üretim tesisinde veya test alanında", "scores": { "muhendislik": 2 } },
+        { "label": "Kendi şirketimde, esnek bir ortamda", "scores": { "girisimcilik": 2 } },
+        { "label": "Mahkeme salonu veya toplantı odası", "scores": { "hukuk": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Seni en çok ne motive eder?",
+      "options": [
+        { "label": "Yeni bir şey icat etmek", "scores": { "muhendislik": 1, "yazilim-teknoloji": 1, "girisimcilik": 1 } },
+        { "label": "İnsanların hayatına dokunmak", "scores": { "saglik-tip": 2 } },
+        { "label": "Adaletin sağlanmasına katkı vermek", "scores": { "hukuk": 2 } },
+        { "label": "Estetik ve güzel şeyler yaratmak", "scores": { "tasarim-sanat": 2 } },
+        { "label": "Kendi işimi kurup büyütmek", "scores": { "girisimcilik": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "Bir problemle karşılaştığında ilk ne yaparsın?",
+      "options": [
+        { "label": "Adım adım, mantıkla çözerim", "scores": { "yazilim-teknoloji": 2, "muhendislik": 1 } },
+        { "label": "Farklı açılardan yaratıcı fikirler üretirim", "scores": { "tasarim-sanat": 2, "girisimcilik": 1 } },
+        { "label": "Araştırır, kanıt ve bilgi toplarım", "scores": { "hukuk": 1, "saglik-tip": 1 } },
+        { "label": "Hemen harekete geçip denerim", "scores": { "girisimcilik": 2, "muhendislik": 1 } }
+      ]
+    }
+  ],
+  "results": {
+    "yazilim-teknoloji": "Mantık kurmayı ve teknolojiyle bir şeyler üretmeyi seviyorsun. Yazılım ve teknoloji alanındaki meslekler sana çok uygun olabilir.",
+    "saglik-tip": "İnsanlara yardım etmek ve bilimle uğraşmak seni motive ediyor. Sağlık ve tıp alanı sana uygun görünüyor.",
+    "tasarim-sanat": "Yaratıcılığın ve estetik bakışın öne çıkıyor. Tasarım ve sanat alanındaki meslekleri keşfetmelisin.",
+    "hukuk": "Adalet duygun, iletişim ve analiz becerilerin güçlü. Hukuk alanı sana uygun olabilir.",
+    "muhendislik": "Sayısal düşünmeyi ve somut problemleri çözmeyi seviyorsun. Mühendislik alanı sana uygun görünüyor.",
+    "girisimcilik": "Liderlik etmeyi, risk almayı ve yeni fikirleri hayata geçirmeyi seviyorsun. Girişimcilik sana uygun olabilir."
+  }
+}

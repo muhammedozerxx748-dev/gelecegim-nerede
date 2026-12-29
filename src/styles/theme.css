@@ -1,0 +1,80 @@
+/* ==========================================================================
+   TEMA DEĞİŞKENLERİ — tokenların anlamsal rollere eşlenmesi.
+   Bileşen CSS'i yalnızca bu değişkenleri kullanır (doğrudan hex yok).
+   ========================================================================== */
+:root {
+  /* Yüzeyler */
+  --color-bg: var(--slate-50);
+  --color-surface: var(--white);
+  --color-surface-muted: var(--slate-100);
+  --color-border: var(--slate-200);
+  --color-border-strong: var(--slate-300);
+
+  /* Metin */
+  --color-text: var(--brand-navy);
+  --color-text-muted: var(--slate-500);
+  --color-text-soft: var(--slate-600);
+  --color-text-inverse: var(--white);
+
+  /* Roller */
+  --color-primary: var(--brand-blue);
+  --color-primary-hover: var(--brand-blue-700);
+  --color-primary-deep: var(--brand-blue-900);
+  --color-primary-soft: var(--brand-blue-50);
+  --color-accent: var(--brand-coral);
+  --color-accent-hover: var(--brand-coral-600);
+  --color-accent-soft: var(--brand-coral-50);
+  --color-success: var(--brand-teal);
+  --color-success-hover: var(--brand-teal-700);
+  --color-success-soft: var(--brand-teal-50);
+  --color-warning-soft: var(--chart-amber-50);
+  --color-warning: var(--chart-amber-700);
+
+  /* Admin */
+  --color-sidebar-bg: var(--brand-navy);
+  --color-sidebar-text: var(--slate-300);
+  --color-sidebar-active-bg: var(--brand-navy-800);
+  --color-sidebar-border: var(--brand-navy-800);
+
+  /* Odak halkası */
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+
+  /* Yerleşim ölçüleri */
+  --container-max: 1280px;
+  --container-pad: var(--space-6);
+  --navbar-height: 72px;
+  --sidebar-width: 248px;
+  --topbar-height: 76px;
+}
+
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0b1220;
+  --color-surface: #151f30;
+  --color-surface-muted: #202d40;
+  --color-border: #334257;
+  --color-border-strong: #46566c;
+  --color-text: #e8eef8;
+  --color-text-soft: #bac8dc;
+  --color-text-muted: #a1b1c7;
+  --color-primary: #93c5fd;
+  --color-primary-hover: #bfdbfe;
+  --color-primary-soft: #1b3354;
+  --color-accent: #fb7185;
+  --color-accent-hover: #fda4af;
+  --color-accent-soft: #432333;
+  --color-success: #5eead4;
+  --color-success-hover: #99f6e4;
+  --color-success-soft: #163936;
+  --color-warning: #fcd34d;
+  --color-warning-soft: #3c301b;
+  --color-sidebar-bg: #0b1424;
+  --color-sidebar-active-bg: #203047;
+  --color-sidebar-border: #27364b;
+  --focus-ring: 0 0 0 3px rgba(147, 197, 253, .45);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .25);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, .3);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, .4);
+}

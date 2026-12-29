@@ -1,0 +1,14 @@
+{
+  "hasRealData": false,
+  "user": {
+    "name": "Ahmet Yılmaz",
+    "role": "Baş Editör / Yönetici",
+    "initials": "AY"
+  },
+  "kpis": {
+    "students": 0,
+    "videos": 0,
+    "views": 0,
+    "completedTests": 0
+  }
+}

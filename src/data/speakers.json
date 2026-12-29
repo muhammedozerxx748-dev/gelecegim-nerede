@@ -1,0 +1,10 @@
+[
+  { "id": "sp-elif-kaya", "name": "Dr. Elif Kaya", "title": "Yapay Zeka & Havacılık Mühendisi", "organization": "Havacılık Ar-Ge Merkezi", "bio": "Havacılıkta yapay zeka uygulamaları üzerine çalışan araştırmacı mühendis.", "photo": null },
+  { "id": "sp-arda-yilmaz", "name": "Arda Yılmaz", "title": "Kıdemli Yazılım Geliştirici", "organization": "Teknoloji Şirketi", "bio": "10 yılı aşkın süredir web ve bulut uygulamaları geliştiriyor.", "photo": null },
+  { "id": "sp-selin-demir", "name": "Doç. Dr. Selin Demir", "title": "Beyin ve Sinir Cerrahı", "organization": "Üniversite Hastanesi", "bio": "Nöroşirürji alanında öğretim üyesi ve cerrah.", "photo": null },
+  { "id": "sp-murat-can", "name": "Murat Can", "title": "Mimar", "organization": "Bağımsız Mimarlık Ofisi", "bio": "Konut ve kamusal alan projeleri tasarlayan mimar.", "photo": null },
+  { "id": "sp-zeynep-koc", "name": "Zeynep Koç", "title": "Avukat", "organization": "Koç Hukuk Bürosu", "bio": "Ticaret ve iş hukuku alanında serbest avukat.", "photo": null },
+  { "id": "sp-mert-caner", "name": "Mert Caner", "title": "Siber Güvenlik Uzmanı", "organization": "Güvenlik Danışmanlığı", "bio": "Sızma testleri ve olay müdahalesi üzerine çalışıyor.", "photo": null },
+  { "id": "sp-selin-aksoy", "name": "Selin Aksoy", "title": "Endüstriyel Tasarımcı", "organization": "Tasarım Stüdyosu", "bio": "Tüketici ürünleri ve ev aletleri tasarlıyor.", "photo": null },
+  { "id": "sp-can-ozturk", "name": "Can Öztürk", "title": "Kurucu Ortak", "organization": "Teknoloji Girişimi", "bio": "İki girişim kurmuş seri girişimci.", "photo": null }
+]

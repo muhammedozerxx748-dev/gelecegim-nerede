@@ -1,0 +1,378 @@
+/* ==========================================================================
+   İKİNCİL KEŞİF, VİDEO OYNATICI, MESLEKLER VE KARİYER TESTİ (Adım 2)
+   Yalnızca tokens.css / theme.css değişkenleri kullanılır (ham hex yok).
+   ========================================================================== */
+
+/* ---------- Ortak sayfa başlığı & breadcrumb ---------- */
+.breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  margin-bottom: var(--space-5); font-size: var(--fs-sm); color: var(--color-text-muted);
+}
+.breadcrumb a { color: var(--color-text-soft); font-weight: var(--fw-medium); }
+.breadcrumb a:hover { color: var(--color-primary); text-decoration: none; }
+.breadcrumb__back { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-primary) !important; }
+.breadcrumb [aria-current="page"] { color: var(--color-text); font-weight: var(--fw-semibold); }
+
+.page-intro {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-5); margin-bottom: var(--space-6);
+}
+.page-intro__desc { margin-top: var(--space-2); max-width: 680px; color: var(--color-text-soft); }
+
+.badge-link:hover { text-decoration: none; filter: brightness(0.96); }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tag-pill {
+  display: inline-flex; align-items: center; padding: 4px 12px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  background: var(--color-surface-muted); color: var(--color-text-soft);
+  font-size: var(--fs-xs); font-weight: var(--fw-medium);
+}
+.tag-pill--link { color: var(--color-primary); border-color: var(--brand-blue-100); background: var(--color-primary-soft); }
+.tag-pill--link:hover { text-decoration: none; background: var(--brand-blue-100); }
+
+.empty-page { max-width: 620px; }
+.empty-page__box { padding: var(--space-8); text-align: center; }
+.empty-page__box p { margin-top: var(--space-2); color: var(--color-text-soft); }
+.empty-page__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
+
+.detail-block { margin-top: var(--space-10); }
+
+/* ---------- Röportaj Detay & Etkileşimli Video Oynatıcı ---------- */
+.interview-detail__layout {
+  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+  align-items: start; gap: var(--space-6);
+}
+.interview-detail__main { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.interview-detail__aside { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+
+.detail-player { border-radius: var(--radius-lg); background: var(--brand-navy); }
+.detail-player.is-expanded { position: fixed; inset: var(--space-4); z-index: 90; display: flex; flex-direction: column; }
+.detail-player.is-expanded .detail-player__stage { flex: 1; aspect-ratio: auto; }
+
+.detail-player__stage {
+  position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.14), transparent 45%),
+    linear-gradient(135deg, var(--player-accent, var(--brand-blue)) 0%, var(--brand-navy) 74%);
+}
+.detail-player__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.detail-player--youtube .detail-player__stage { background: var(--brand-navy); min-height: 200px; }
+.detail-player__iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.detail-player__yt-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--brand-navy-800); color: var(--color-text-inverse); font-size: var(--fs-xs);
+}
+.detail-player__yt-chapter {
+  color: var(--slate-300); font-weight: var(--fw-medium);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.detail-player__yt-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--color-text-inverse); font-weight: var(--fw-semibold); white-space: nowrap;
+}
+.detail-player__yt-link:hover { color: var(--brand-blue-100); text-decoration: none; }
+
+.detail-player__persona {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  padding-bottom: var(--space-10); color: var(--color-text-inverse); text-align: center; opacity: 0.92;
+  pointer-events: none;
+}
+.detail-player__initials {
+  display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: var(--space-2);
+  border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14); font-size: var(--fs-xl); font-weight: var(--fw-extrabold);
+}
+.detail-player__speaker { font-size: var(--fs-md); font-weight: var(--fw-bold); }
+.detail-player__role { font-size: var(--fs-xs); color: var(--slate-300); }
+
+.detail-player__top {
+  position: absolute; top: var(--space-4); left: var(--space-4); right: var(--space-4);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); z-index: 2;
+}
+.detail-player__sector, .detail-player__status {
+  padding: 5px 12px; border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: var(--fw-semibold);
+}
+.detail-player__sector { background: rgba(255, 255, 255, 0.92); color: var(--color-text); }
+.detail-player__status { background: rgba(15, 23, 42, 0.65); color: var(--color-text-inverse); border: 1px solid rgba(255, 255, 255, 0.22); }
+.detail-player.is-playing .detail-player__status { background: var(--color-success); border-color: transparent; }
+
+.detail-player__center-btn {
+  position: absolute; bottom: var(--space-5); right: var(--space-5); z-index: 3;
+  display: grid; place-items: center; width: 64px; height: 64px; border: 0; border-radius: 50%;
+  background: var(--color-surface); color: var(--color-primary); box-shadow: var(--shadow-lg);
+  transition: transform .15s ease, background-color .15s ease;
+}
+.detail-player__center-btn:hover { transform: scale(1.06); }
+.detail-player.is-playing .detail-player__center-btn { background: var(--color-accent); color: var(--color-text-inverse); }
+
+.detail-player__chapter-pill {
+  position: absolute; left: var(--space-4); bottom: var(--space-5); right: 96px; z-index: 2;
+  padding: 7px 14px; border-radius: var(--radius-sm); width: fit-content; max-width: calc(100% - 112px);
+  background: rgba(15, 23, 42, 0.72); color: var(--color-text-inverse); font-size: var(--fs-xs); font-weight: var(--fw-medium);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.detail-player__controls {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--brand-navy-800); color: var(--color-text-inverse); font-size: var(--fs-xs);
+}
+.detail-player__btn, .detail-player__speed {
+  display: inline-grid; place-items: center; height: 34px; min-width: 34px; padding: 0 var(--space-2);
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08); color: var(--color-text-inverse); font-size: var(--fs-xs); font-weight: var(--fw-semibold);
+}
+.detail-player__btn:hover, .detail-player__speed:hover { background: rgba(255, 255, 255, 0.18); }
+.detail-player__time { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--slate-300); }
+.detail-player__seek {
+  flex: 1; min-width: 72px; height: 6px; appearance: none; -webkit-appearance: none;
+  border-radius: var(--radius-pill); cursor: pointer;
+  background: linear-gradient(90deg, var(--color-accent) var(--seek-pct, 0%), rgba(255, 255, 255, 0.25) var(--seek-pct, 0%));
+}
+.detail-player__seek::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--color-surface); box-shadow: var(--shadow-sm);
+}
+.detail-player__seek::-moz-range-thumb {
+  width: 14px; height: 14px; border: 0; border-radius: 50%;
+  background: var(--color-surface); box-shadow: var(--shadow-sm);
+}
+
+/* Röportaj bilgi kartı & bölümler */
+.interview-header { padding: var(--space-6); }
+.interview-header__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.interview-header__title { margin-top: var(--space-3); font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
+.interview-meta {
+  display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-3);
+  color: var(--color-text-muted); font-size: var(--fs-sm);
+}
+.interview-meta li { display: inline-flex; align-items: center; gap: 6px; }
+.interview-header__desc { margin-top: var(--space-4); color: var(--color-text-soft); font-size: var(--fs-base); }
+
+.chapters { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+.chapters__title { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.chapters__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.chapter-btn {
+  display: flex; align-items: center; gap: var(--space-3); padding: 10px var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-surface-muted); text-align: left; font-size: var(--fs-sm);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.chapter-btn:hover { border-color: var(--color-primary); background: var(--color-surface); }
+.chapter-btn.is-active { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-hover); }
+.chapter-btn__time { font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); font-size: var(--fs-xs); color: var(--color-primary); }
+.chapter-btn__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Konuşmacı & ilgili meslek yan kartları */
+.speaker-card, .role-spotlight { padding: var(--space-5); }
+.speaker-card__eyebrow, .role-spotlight__eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); }
+.speaker-card__head { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-3); }
+.speaker-card__avatar {
+  display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--speaker-accent, var(--brand-blue)), var(--brand-navy));
+  color: var(--color-text-inverse); font-size: var(--fs-lg); font-weight: var(--fw-bold);
+}
+.speaker-card__name { font-size: var(--fs-md); }
+.speaker-card__role { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-primary); }
+.speaker-card__org { font-size: var(--fs-xs); color: var(--color-text-muted); }
+.speaker-card__bio { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--fs-sm); color: var(--color-text-soft); }
+
+.role-spotlight__head { display: flex; align-items: center; gap: var(--space-3); }
+.role-spotlight__icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-sm); color: var(--color-text-inverse); }
+.role-spotlight__title { font-size: var(--fs-md); }
+.role-spotlight__text { margin: var(--space-3) 0; font-size: var(--fs-sm); color: var(--color-text-soft); }
+.role-spotlight__actions { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+.role-spotlight__actions .btn { width: 100%; }
+
+.related-section { margin-top: var(--space-12); }
+
+/* ---------- Röportajlar Arşivi (#/roportajlar) ---------- */
+.interviews-controls {
+  padding: var(--space-5); margin-bottom: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-4);
+}
+.interviews-controls__row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+}
+.interviews-controls__search { max-width: none; flex: 1 1 300px; }
+.interviews-controls__sort {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+}
+.interviews-controls__sort label {
+  font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-text-muted); white-space: nowrap;
+}
+.interviews-controls__sort select {
+  height: 42px; padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+  background: var(--color-surface); font-size: var(--fs-sm); color: var(--color-text);
+}
+.interviews-controls__sort select:focus {
+  outline: none; border-color: var(--color-primary); box-shadow: var(--focus-ring);
+}
+.interviews-controls__bottom { margin-bottom: 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+
+/* ---------- Meslekler Sekmesi & Meslek Kartları ---------- */
+.professions-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-4); margin-bottom: var(--space-6);
+}
+.professions-toolbar__meta { display: flex; align-items: center; gap: var(--space-3); }
+.professions-count { font-size: var(--fs-sm); color: var(--color-text-muted); font-weight: var(--fw-medium); }
+
+.profession-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5);
+}
+.profession-card {
+  display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5);
+  border-top: 4px solid var(--prof-accent, var(--brand-blue));
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.profession-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.profession-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.profession-card__icon {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius-sm);
+  background: var(--color-surface-muted); color: var(--prof-accent, var(--brand-blue));
+}
+.profession-card__title { font-size: var(--fs-md); }
+.profession-card__title a { color: var(--color-text); }
+.profession-card__title a:hover { color: var(--color-primary); text-decoration: none; }
+.profession-card__summary { flex: 1; font-size: var(--fs-sm); color: var(--color-text-soft); }
+.profession-card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.profession-card__tag {
+  padding: 2px 9px; border-radius: var(--radius-pill); background: var(--color-surface-muted);
+  font-size: var(--fs-xs); color: var(--color-text-muted);
+}
+.profession-card__footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border);
+}
+
+/* Kısa Meslek Detay Görünümü (#/alan/:slug) */
+.profession-hero { padding: var(--space-6); border-top: 4px solid var(--prof-accent, var(--brand-blue)); }
+.profession-hero__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); }
+.profession-hero__icon {
+  display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: var(--radius-md);
+  background: var(--prof-accent, var(--brand-blue)); color: var(--color-text-inverse);
+}
+.profession-hero__titles { flex: 1; min-width: 240px; }
+.profession-hero__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.profession-hero__summary { margin-top: var(--space-2); color: var(--color-text-soft); font-size: var(--fs-md); }
+.profession-hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.profession-facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4);
+  margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border);
+}
+.profession-fact { padding: var(--space-4); border-radius: var(--radius-sm); background: var(--color-surface-muted); }
+.profession-fact h2 { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); margin-bottom: var(--space-2); color: var(--color-text); }
+.profession-fact h2 .icon { color: var(--color-primary); }
+.profession-fact p { font-size: var(--fs-sm); color: var(--color-text-soft); }
+
+/* ---------- Kariyer Testi ("Bana Hangi Alan Uyar?") ---------- */
+.quiz-page { max-width: 920px; }
+.quiz-intro { text-align: center; max-width: 640px; margin: 0 auto var(--space-6); }
+.quiz-intro__desc { margin-top: var(--space-2); color: var(--color-text-soft); }
+
+.quiz-box { max-width: 720px; margin-inline: auto; padding: var(--space-6); }
+.quiz-progress__top { display: flex; justify-content: space-between; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.quiz-progress__step { color: var(--color-primary); }
+.quiz-progress__bar { height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-muted); overflow: hidden; }
+.quiz-progress__fill { display: block; height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--brand-blue), var(--brand-coral)); transition: width .25s ease; }
+
+.quiz-question { margin-top: var(--space-6); font-size: var(--fs-lg); line-height: var(--lh-snug); }
+.quiz-options { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.quiz-option {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-4);
+  border: 2px solid var(--color-border); border-radius: var(--radius-md);
+  background: var(--color-surface); text-align: left; font-size: var(--fs-sm); font-weight: var(--fw-medium);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.quiz-option:hover { border-color: var(--brand-blue-100); background: var(--color-surface-muted); }
+.quiz-option.is-selected { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.quiz-option__key {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-sm);
+  background: var(--color-surface-muted); color: var(--color-text-soft); font-weight: var(--fw-bold); font-size: var(--fs-xs);
+}
+.quiz-option.is-selected .quiz-option__key { background: var(--color-primary); color: var(--color-text-inverse); }
+.quiz-option__label { flex: 1; }
+.quiz-option__check {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--color-border-strong); color: transparent;
+}
+.quiz-option.is-selected .quiz-option__check { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+
+.quiz-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border);
+}
+.quiz-nav .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Test Sonuç Ekranı */
+.quiz-winner { padding: var(--space-6); border-top: 5px solid var(--winner-accent, var(--brand-blue)); }
+.quiz-winner__main { display: flex; align-items: flex-start; gap: var(--space-5); }
+.quiz-winner__icon {
+  display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: var(--radius-md);
+  background: var(--winner-accent, var(--brand-blue)); color: var(--color-text-inverse);
+}
+.quiz-winner__eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-accent); }
+.quiz-winner__copy h2 { margin-top: 4px; font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+.quiz-winner__copy h2 span { color: var(--color-primary); }
+.quiz-winner__desc { margin-top: var(--space-2); color: var(--color-text-soft); }
+.quiz-winner__second { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-muted); }
+
+.quiz-breakdown { margin-top: var(--space-6); padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-muted); }
+.quiz-breakdown__title { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.quiz-bars { display: grid; gap: var(--space-3); }
+.quiz-bar__head { display: flex; justify-content: space-between; font-size: var(--fs-sm); margin-bottom: 4px; }
+.quiz-bar__track { height: 8px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+.quiz-bar__track span { display: block; height: 100%; border-radius: var(--radius-pill); }
+
+.quiz-winner__roles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-5); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.quiz-winner__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.quiz-rec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ---------- Duyarlı ---------- */
+@media (max-width: 1023px) {
+  .interview-detail__layout { grid-template-columns: minmax(0, 1fr); }
+  .profession-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quiz-rec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .chapters__list, .profession-facts, .profession-grid, .quiz-rec-grid { grid-template-columns: minmax(0, 1fr); }
+  .interview-header, .quiz-box, .quiz-winner, .profession-hero { padding: var(--space-4); }
+  .detail-player__center-btn { width: 52px; height: 52px; right: var(--space-3); bottom: var(--space-3); }
+  .detail-player__chapter-pill { left: var(--space-3); bottom: var(--space-3); max-width: calc(100% - 80px); }
+  .detail-player__persona { display: none; }
+  .quiz-winner__main { flex-direction: column; }
+  .quiz-nav { flex-wrap: wrap; }
+  .quiz-nav .btn { flex: 1; }
+}
+
+.detail-player__art { width: 110px; height: 110px; }
+.chapter-btn:disabled { cursor: default; opacity: .7; }
+.chapter-btn:disabled:hover { transform: none; }
+
+.search-page .detail-block > h2 { margin-bottom: var(--space-4); }
+.search-page__sectors { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.search-page__sectors .chip { gap: var(--space-2); }
+
+.quiz-explanation { margin-top: var(--space-5); }
+.quiz-explanation h3 { font-size: var(--fs-md); }
+.quiz-explanation p, .quiz-breakdown__hint { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-soft); }
+.quiz-explanation ul { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.quiz-explanation li { display: flex; flex-direction: column; gap: 3px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
+.quiz-explanation li span, .quiz-explanation li small { font-size: var(--fs-xs); color: var(--color-text-muted); }
+.quiz-explanation li small { color: var(--color-primary); font-weight: var(--fw-semibold); }
+.quiz-explanation__note { font-size: var(--fs-xs) !important; }
+.interview-header__heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.interview-share { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.interview-share__status { font-size: var(--fs-xs); color: var(--color-text-muted); }
+.interview-share__status:empty { display: none; }
+
+:root[data-theme="dark"] .detail-player__sector { background: var(--color-surface); color: var(--color-text); }
+:root[data-theme="dark"] .tag-pill--link { border-color: var(--color-border-strong); }
+:root[data-theme="dark"] .tag-pill--link:hover { background: #254369; }
+:root[data-theme="dark"] .quiz-option.is-selected .quiz-option__key,
+:root[data-theme="dark"] .quiz-option.is-selected .quiz-option__check { background: #2563eb; border-color: #2563eb; }

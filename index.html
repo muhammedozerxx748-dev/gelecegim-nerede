@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geleceğim Nerede? • Kariyer Keşif Platformu</title>
+  <meta name="description" content="Herkes için kariyer keşfi ve meslek röportajları platformu.">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('gelecegim_theme');
+      document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+        ? savedTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg">
+  <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+  <div id="app"><p style="padding:2rem;font-family:system-ui">Yükleniyor…</p></div>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('app').innerHTML = '<main style="padding:2rem;font-family:system-ui"><h1>Yerel siteyi başlatın</h1><p>Proje klasöründeki <strong>Yerel-Siteyi-Baslat.command</strong> dosyasına çift tıklayın. Site tarayıcıda açılacaktır.</p><p>Alternatif olarak proje klasöründe <code>npm start</code> çalıştırıp <a href="http://localhost:5173/">http://localhost:5173/</a> adresini açın.</p></main>';
+    }
+  </script>
+  <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+  <script type="module">
+    if (location.protocol !== 'file:') import('./src/main.js');
+  </script>
+</body>
+</html>

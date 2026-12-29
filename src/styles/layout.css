@@ -1,0 +1,36 @@
+/* ==========================================================================
+   YERLEŞİM — kullanıcı (public) ve yönetici (admin) kabukları
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ---------- Kullanıcı kabuğu ---------- */
+.public-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.public-shell > main { flex: 1; padding-block: var(--space-10); }
+
+/* ---------- Admin kabuğu ---------- */
+.admin-shell { min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+.admin-main { display: flex; flex-direction: column; min-width: 0; }
+.admin-content { flex: 1; padding: var(--space-6); }
+
+@media (max-width: 1023px) {
+  :root { --container-pad: var(--space-5); }
+  .admin-shell { grid-template-columns: minmax(0, 1fr); }
+  .admin-content { padding: var(--space-4); }
+}
+
+@media (max-width: 599px) {
+  :root { --container-pad: var(--space-4); }
+  h1 { font-size: var(--fs-xl); }
+}
+
+/* Dar ekranlarda uzun içeriklerin sayfayı yatay büyütmesini önle. */
+.public-shell main, .admin-content { min-width: 0; }
+@media (max-width: 599px) {
+  .public-shell > main { padding-block: var(--space-6); }
+  .admin-content { padding-inline: var(--space-3); }
+}

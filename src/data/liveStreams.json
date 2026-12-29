@@ -1,0 +1,5 @@
+[
+  { "id": "ls-001", "title": "Uzmanlarla Canlı Soru-Cevap", "speakerId": "sp-arda-yilmaz", "startsAt": "2026-12-26T20:00:00+03:00", "status": "live", "viewers": 1420 },
+  { "id": "ls-002", "title": "Konuşmacılardan Kariyer Sohbeti", "speakerId": "sp-selin-demir", "startsAt": "2026-12-30T19:00:00+03:00", "status": "scheduled", "viewers": 0 },
+  { "id": "ls-003", "title": "Üniversite Tercih Rehberliği", "speakerId": null, "startsAt": "2026-12-24T18:00:00+03:00", "status": "ended", "viewers": 980 }
+]
