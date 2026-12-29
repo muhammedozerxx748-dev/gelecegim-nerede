@@ -1,7 +1,7 @@
-import { esc } from '../utils.js?v=a516e823d8f8';
-import { icon } from '../assets/icons.js?v=a516e823d8f8';
-import { InterviewCard, ProfessionCard } from '../components/Card.js?v=a516e823d8f8';
-import { filterProfessions, normalize, queryCatalogInterviews } from '../data/queries.js?v=a516e823d8f8';
+import { esc } from '../utils.js?v=680529afd517';
+import { icon } from '../assets/icons.js?v=680529afd517';
+import { InterviewCard, ProfessionCard } from '../components/Card.js?v=680529afd517';
+import { filterProfessions, normalize, queryCatalogInterviews } from '../data/queries.js?v=680529afd517';
 
 export default {
   title: 'Arama Sonuçları',

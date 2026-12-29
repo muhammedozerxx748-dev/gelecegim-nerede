@@ -1,12 +1,12 @@
-import { esc, formatCount, formatViews, formatDate, initials } from '../utils.js?v=a516e823d8f8';
-import { icon } from '../assets/icons.js?v=a516e823d8f8';
-import { Button } from '../components/Button.js?v=a516e823d8f8';
-import { Badge, Chip } from '../components/Badge.js?v=a516e823d8f8';
-import { ChartCard } from '../components/ChartCard.js?v=a516e823d8f8';
-import { DataTable } from '../components/DataTable.js?v=a516e823d8f8';
-import { normalize, getQuizReasons } from '../data/queries.js?v=a516e823d8f8';
-import { databaseStatus } from '../data/remoteStore.js?v=a516e823d8f8';
-import { QuizExplanation } from '../components/QuizExplanation.js?v=a516e823d8f8';
+import { esc, formatCount, formatViews, formatDate, initials } from '../utils.js?v=680529afd517';
+import { icon } from '../assets/icons.js?v=680529afd517';
+import { Button } from '../components/Button.js?v=680529afd517';
+import { Badge, Chip } from '../components/Badge.js?v=680529afd517';
+import { ChartCard } from '../components/ChartCard.js?v=680529afd517';
+import { DataTable } from '../components/DataTable.js?v=680529afd517';
+import { normalize, getQuizReasons } from '../data/queries.js?v=680529afd517';
+import { databaseStatus } from '../data/remoteStore.js?v=680529afd517';
+import { QuizExplanation } from '../components/QuizExplanation.js?v=680529afd517';
 
 
 
@@ -859,13 +859,20 @@ export function renderSettingsSection(data, savedNotice = false) {
     <div class="admin-dashboard">
       <section class="card">
         <div class="card__body">
-          <h2 class="card__title">Supabase Bağlantısı</h2>
+          <div class="admin-card-head">
+            <h2 class="card__title">Supabase Bağlantısı</h2>
+            ${db.enabled ? Badge(db.initialized ? 'Aktif' : 'Aktarım Bekliyor', db.initialized ? 'success' : 'warning') : Badge('Yerel Mod', 'neutral')}
+          </div>
           <p class="admin-form__hint">${db.enabled
-            ? db.initialized ? 'Ortak veritabanı etkin. Güncel kayıtları görmek için sayfayı yenileyebilirsiniz.'
-              : 'Veritabanı bağlı. Bu tarayıcıdaki röportaj, kullanıcı, yorum ve diğer kayıtları ortak veritabanına aktarmak için aşağıdaki düğmeyi kullanın.'
-            : 'Şu anda yerel moddasınız. Supabase ile başlatmak için proje klasöründeki Supabase-ile-Baslat.command dosyasını açın.'}</p>
-          ${db.enabled && !db.initialized ? '<button class="btn btn--primary" type="button" data-db-initialize>Yerel kayıtları Supabase’e aktar</button>' : ''}
-          ${db.error ? `<p role="alert">${esc(db.error)}</p>` : ''}
+            ? db.initialized
+              ? `Ortak Supabase veritabanı etkin (${esc(db.adminEmail || 'Yönetici')}). Tüm değişiklikler ve ziyaretçi geri bildirimleri doğrudan Supabase ile eşzamanlanır.`
+              : `Supabase bağlantısı hazır (${esc(db.adminEmail || 'Yönetici')}). Bu tarayıcıdaki röportaj, kullanıcı, yorum ve diğer kayıtları ortak veritabanına aktarmak için aşağıdaki düğmeyi kullanın.`
+            : 'Şu anda yalnızca yerel tarayıcı depolaması etkin.'}</p>
+          <div class="admin-card-head__actions" style="margin-top:var(--space-3)">
+            ${db.enabled && !db.initialized ? '<button class="btn btn--primary" type="button" data-db-initialize>Yerel kayıtları Supabase’e aktar</button>' : ''}
+            ${db.enabled && db.authenticated ? '<button class="btn btn--outline" type="button" data-admin-logout>Yönetici Oturumunu Kapat</button>' : ''}
+          </div>
+          ${db.error ? `<p role="alert" style="margin-top:var(--space-3)">${esc(db.error)}</p>` : ''}
         </div>
       </section>
       <div class="admin-settings-grid">

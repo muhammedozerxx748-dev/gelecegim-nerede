@@ -7,18 +7,19 @@ import {
   localIsoDate,
   extractYouTubeId,
   getYouTubeThumbnail,
-} from '../utils.js?v=a516e823d8f8';
-import { icon } from '../assets/icons.js?v=a516e823d8f8';
-import { Button } from '../components/Button.js?v=a516e823d8f8';
-import { Badge } from '../components/Badge.js?v=a516e823d8f8';
-import { ChartCard } from '../components/ChartCard.js?v=a516e823d8f8';
-import { DataTable } from '../components/DataTable.js?v=a516e823d8f8';
-import { ADMIN_NAV } from '../components/AdminSidebar.js?v=a516e823d8f8';
-import { StubPanel } from '../components/StubPanel.js?v=a516e823d8f8';
-import { databaseStatus } from '../data/remoteStore.js?v=a516e823d8f8';
-import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js?v=a516e823d8f8';
-import { prepareCoverImage } from '../components/coverImage.js?v=a516e823d8f8';
-import { normalize } from '../data/queries.js?v=a516e823d8f8';
+} from '../utils.js?v=680529afd517';
+import { icon } from '../assets/icons.js?v=680529afd517';
+import { Button } from '../components/Button.js?v=680529afd517';
+import { Badge } from '../components/Badge.js?v=680529afd517';
+import { ChartCard } from '../components/ChartCard.js?v=680529afd517';
+import { DataTable } from '../components/DataTable.js?v=680529afd517';
+import { ADMIN_NAV } from '../components/AdminSidebar.js?v=680529afd517';
+import { StubPanel } from '../components/StubPanel.js?v=680529afd517';
+import { databaseStatus, signInAdmin, signOutAdmin } from '../data/remoteStore.js?v=680529afd517';
+import { Logo } from '../components/Logo.js?v=680529afd517';
+import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js?v=680529afd517';
+import { prepareCoverImage } from '../components/coverImage.js?v=680529afd517';
+import { normalize } from '../data/queries.js?v=680529afd517';
 import {
   addInterview,
   updateInterview,
@@ -37,7 +38,8 @@ import {
   saveAdminProfile,
   exportRealStoreSnapshot,
   initializeDatabase,
-} from '../data/index.js?v=a516e823d8f8';
+  applyRemoteState,
+} from '../data/index.js?v=680529afd517';
 import {
   renderSpeakersSection,
   renderSpeakerModal,
@@ -59,7 +61,7 @@ import {
   renderNotificationsModal,
   triggerDownload,
   buildInterviewsCsv,
-} from './adminSections.js?v=a516e823d8f8';
+} from './adminSections.js?v=680529afd517';
 
 const MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
@@ -521,6 +523,32 @@ function renderActiveAdminSection(section, data, uiState = {}) {
   }
 }
 
+function renderAdminLoginScreen() {
+  return `
+    <div class="admin-auth">
+      <div class="card admin-auth__card">
+        <div class="admin-auth__brand">${Logo({ variant: 'light', href: '#/', subtitle: 'YÖNETİCİ GİRİŞİ', iconSize: 40 })}</div>
+        <h1>Yönetici Paneli Girişi</h1>
+        <p class="admin-auth__intro">İçerikleri yönetmek ve Supabase veritabanını güncellemek için yetkili yönetici hesabınızla giriş yapın.</p>
+        <form class="admin-form" data-admin-login-form>
+          <div class="admin-form__field">
+            <label for="admin-login-email">E-posta Adresi *</label>
+            <input id="admin-login-email" name="email" type="email" required autocomplete="email" placeholder="ornek@eposta.com">
+          </div>
+          <div class="admin-form__field">
+            <label for="admin-login-password">Şifre *</label>
+            <input id="admin-login-password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+          </div>
+          <p class="admin-auth__error" role="alert" hidden data-admin-login-error></p>
+          <button class="btn btn--primary admin-auth__submit" type="submit">Giriş Yap</button>
+        </form>
+        <div class="admin-auth__foot">
+          <a class="link-btn" href="#/">← Ana sayfaya dön</a>
+        </div>
+      </div>
+    </div>`;
+}
+
 export default {
   title: 'Yönetici Paneli',
   layout: 'admin',
@@ -531,6 +559,10 @@ export default {
   crumbs: ({ params }) => [ADMIN_NAV.find((i) => i.key === (params.section || 'overview'))?.label ?? 'Genel Bakış'],
 
   render({ data, params }) {
+    const db = databaseStatus();
+    if (db.enabled && !db.authenticated) {
+      return renderAdminLoginScreen();
+    }
     const section = params.section || 'overview';
     return `
       <div data-admin-section-root>
@@ -540,6 +572,35 @@ export default {
   },
 
   mount(root, { data, params }) {
+    const db = databaseStatus();
+    if (db.enabled && !db.authenticated) {
+      const form = root.querySelector('[data-admin-login-form]');
+      const errorEl = form?.querySelector('[data-admin-login-error]');
+      const submitBtn = form?.querySelector('button[type="submit"]');
+      const onSubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const email = String(fd.get('email') ?? '').trim();
+        const password = String(fd.get('password') ?? '');
+        if (!email || !password) return;
+        if (errorEl) { errorEl.hidden = true; errorEl.textContent = ''; }
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Giriş yapılıyor…'; }
+        try {
+          const result = await signInAdmin(email, password);
+          if (result.state) applyRemoteState(result.state);
+          window.dispatchEvent(new HashChangeEvent('hashchange'));
+        } catch (err) {
+          if (errorEl) {
+            errorEl.textContent = err.message || 'Giriş yapılamadı. Bilgilerinizi kontrol edin.';
+            errorEl.hidden = false;
+          }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Giriş Yap'; }
+        }
+      };
+      form?.addEventListener('submit', onSubmit);
+      return () => form?.removeEventListener('submit', onSubmit);
+    }
+
     const section = params.section || 'overview';
     const adminShell = root.querySelector('[data-admin-shell]');
     const sectionRoot = root.querySelector('[data-admin-section-root]');
@@ -686,6 +747,15 @@ export default {
     });
 
     adminShell.addEventListener('click', (e) => {
+      const logoutBtn = e.target.closest('[data-admin-logout]');
+      if (logoutBtn) {
+        e.preventDefault();
+        void signOutAdmin().then((publicState) => {
+          if (publicState) applyRemoteState(publicState);
+          location.hash = '#/';
+        });
+        return;
+      }
       const initialize = e.target.closest('[data-db-initialize]');
       if (initialize) {
         initialize.disabled = true;

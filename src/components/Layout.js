@@ -1,9 +1,10 @@
-import { toggleTheme } from './ThemeToggle.js?v=a516e823d8f8';
-import { Navbar } from './Navbar.js?v=a516e823d8f8';
-import { Footer } from './Footer.js?v=a516e823d8f8';
-import { AdminSidebar } from './AdminSidebar.js?v=a516e823d8f8';
-import { AdminTopbar } from './AdminTopbar.js?v=a516e823d8f8';
-import { requestScroll } from '../router.js?v=a516e823d8f8';
+import { toggleTheme } from './ThemeToggle.js?v=680529afd517';
+import { Navbar } from './Navbar.js?v=680529afd517';
+import { Footer } from './Footer.js?v=680529afd517';
+import { AdminSidebar } from './AdminSidebar.js?v=680529afd517';
+import { AdminTopbar } from './AdminTopbar.js?v=680529afd517';
+import { requestScroll } from '../router.js?v=680529afd517';
+import { databaseStatus } from '../data/remoteStore.js?v=680529afd517';
 
 /**
  * İki ortak kabuk:
@@ -12,6 +13,12 @@ import { requestScroll } from '../router.js?v=a516e823d8f8';
  */
 export function Layout({ kind, content, ctx, page }) {
   if (kind === 'admin') {
+    const db = databaseStatus();
+    if (db.enabled && !db.authenticated) {
+      return `
+        <a class="skip-link" href="#main">İçeriğe geç</a>
+        <main id="main" tabindex="-1">${content}</main>`;
+    }
     const active = ctx.params.section || 'overview';
     const videoCount = ctx.data.adminViews.interviews.length;
     const pendingVideos = ctx.data.adminViews.interviews.filter((i) => i.status === 'review').length;

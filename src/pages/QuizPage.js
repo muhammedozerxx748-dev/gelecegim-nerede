@@ -1,10 +1,10 @@
-import { esc } from '../utils.js?v=a516e823d8f8';
-import { icon } from '../assets/icons.js?v=a516e823d8f8';
-import { Button } from '../components/Button.js?v=a516e823d8f8';
-import { InterviewCard } from '../components/Card.js?v=a516e823d8f8';
-import { scoreQuiz, getQuizReasons } from '../data/queries.js?v=a516e823d8f8';
-import { QuizExplanation } from '../components/QuizExplanation.js?v=a516e823d8f8';
-import { recordCompletedTest } from '../data/index.js?v=a516e823d8f8';
+import { esc } from '../utils.js?v=680529afd517';
+import { icon } from '../assets/icons.js?v=680529afd517';
+import { Button } from '../components/Button.js?v=680529afd517';
+import { InterviewCard } from '../components/Card.js?v=680529afd517';
+import { scoreQuiz, getQuizReasons } from '../data/queries.js?v=680529afd517';
+import { QuizExplanation } from '../components/QuizExplanation.js?v=680529afd517';
+import { recordCompletedTest } from '../data/index.js?v=680529afd517';
 
 const LETTERS = 'ABCDEFGHIJKLMNOP'.split('');
 

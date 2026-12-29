@@ -1,13 +1,21 @@
-import { readRemoteState, queueRemoteState, recordRemoteMetric, initializeRemoteState } from './remoteStore.js?v=a516e823d8f8';
-import { validateAll } from './schema.js?v=a516e823d8f8';
-import { normalize } from './queries.js?v=a516e823d8f8';
+import {
+  readRemoteState,
+  queueRemoteState,
+  recordRemoteMetric,
+  initializeRemoteState,
+  submitRemoteFeedback,
+  updateRemoteFeedbackStatus,
+  deleteRemoteFeedback,
+} from './remoteStore.js?v=680529afd517';
+import { validateAll } from './schema.js?v=680529afd517';
+import { normalize } from './queries.js?v=680529afd517';
 import {
   localIsoDate,
   initials,
   extractYouTubeId,
   normalizeYouTubeUrl,
   getYouTubeThumbnail,
-} from '../utils.js?v=a516e823d8f8';
+} from '../utils.js?v=680529afd517';
 
 const FILES = {
   sectors: 'sectors.json',
@@ -452,6 +460,8 @@ export async function loadData() {
     _baseProfessions: raw.professions,
     _baseQuiz: raw.quiz,
     _baseAdmin: raw.admin,
+    _baseInterviews: raw.interviews,
+    _baseSpeakers: raw.speakers,
     professions: raw.professions,
     speakers: [],
     interviews: [],
@@ -464,6 +474,24 @@ export async function loadData() {
     validationErrors: errors,
   };
 
+  return syncCache();
+}
+
+/** Yönetici giriş/çıkışından sonra uzak Supabase durumunu belleğe uygular. */
+export function applyRemoteState(remoteState) {
+  if (!cache || !remoteState) return cache;
+  realStore = createInitialRealStore(remoteState, cache._baseAdmin);
+  seedPool = realStore.hasRealData
+    ? { interviews: [], speakers: [], promoText: null }
+    : {
+        interviews: (cache._baseInterviews || []).map((item) => ({
+          ...item,
+          ...(realStore.seedPlacements[item.id] || {}),
+        })),
+        speakers: cache._baseSpeakers || [],
+        promoText: SEED_PROMO_TEXT,
+      };
+  persistRealStore({ remote: false });
   return syncCache();
 }
 
@@ -825,10 +853,11 @@ export function addComment({ author, school = '', interviewId = '', text, status
     createdAt: localIsoDate(),
   };
   realStore.comments.unshift(comment);
-  if (!persistRealStore()) {
+  if (!persistRealStore({ remote: false })) {
     realStore.comments.shift();
     return null;
   }
+  submitRemoteFeedback(comment);
   syncCache();
   return cache.adminViews.comments;
 }
@@ -837,8 +866,10 @@ export function setCommentStatus(id, status) {
   if (!cache || !realStore) return;
   const item = realStore.comments.find((c) => c.id === id);
   if (!item) return;
-  item.status = status === 'approved' ? 'approved' : 'review';
+  const next = status === 'approved' ? 'approved' : 'review';
+  item.status = next;
   persistRealStore();
+  updateRemoteFeedbackStatus(id, next);
   syncCache();
 }
 
@@ -846,6 +877,7 @@ export function removeComment(id) {
   if (!cache || !realStore) return;
   realStore.comments = realStore.comments.filter((c) => c.id !== id);
   persistRealStore();
+  deleteRemoteFeedback(id);
   syncCache();
 }
 

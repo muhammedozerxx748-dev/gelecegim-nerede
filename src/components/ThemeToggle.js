@@ -1,4 +1,4 @@
-import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=680529afd517';
 
 const KEY = 'gelecegim_theme';
 let preference = null;

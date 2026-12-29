@@ -1,10 +1,10 @@
-import { esc, formatCount } from '../utils.js?v=a516e823d8f8';
-import { icon } from '../assets/icons.js?v=a516e823d8f8';
-import { Button } from '../components/Button.js?v=a516e823d8f8';
-import { Chip } from '../components/Badge.js?v=a516e823d8f8';
-import { InterviewCard } from '../components/Card.js?v=a516e823d8f8';
-import { VideoPlayer } from '../components/VideoPlayer.js?v=a516e823d8f8';
-import { filterInterviews } from '../data/queries.js?v=a516e823d8f8';
+import { esc, formatCount } from '../utils.js?v=680529afd517';
+import { icon } from '../assets/icons.js?v=680529afd517';
+import { Button } from '../components/Button.js?v=680529afd517';
+import { Chip } from '../components/Badge.js?v=680529afd517';
+import { InterviewCard } from '../components/Card.js?v=680529afd517';
+import { VideoPlayer } from '../components/VideoPlayer.js?v=680529afd517';
+import { filterInterviews } from '../data/queries.js?v=680529afd517';
 
 const SECTION_ID = 'roportajlar-bolumu';
 

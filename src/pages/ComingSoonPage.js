@@ -1,5 +1,5 @@
-import { StubPanel } from '../components/StubPanel.js?v=a516e823d8f8';
-import { Button } from '../components/Button.js?v=a516e823d8f8';
+import { StubPanel } from '../components/StubPanel.js?v=680529afd517';
+import { Button } from '../components/Button.js?v=680529afd517';
 
 /** Plan dışı menü bağlantıları (Röportajlar, Yol Haritam) için ortak sayfa. */
 export default {

@@ -1,4 +1,4 @@
-import { esc } from '../utils.js?v=a516e823d8f8';
+import { esc } from '../utils.js?v=680529afd517';
 
 /** Adım 0 sayfa iskeleti: sayfanın hangi adımda hangi bölümlerle dolacağını gösterir. */
 export function StubPanel({ eyebrow, title, description, slots = [], extra = '' }) {

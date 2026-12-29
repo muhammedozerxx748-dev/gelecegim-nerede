@@ -1,6 +1,6 @@
-import { esc } from '../utils.js?v=a516e823d8f8';
-import { icon } from '../assets/icons.js?v=a516e823d8f8';
-import { Logo } from './Logo.js?v=a516e823d8f8';
+import { esc } from '../utils.js?v=680529afd517';
+import { icon } from '../assets/icons.js?v=680529afd517';
+import { Logo } from './Logo.js?v=680529afd517';
 
 export const ADMIN_NAV = [
   { key: 'overview', label: 'Genel Bakış', sub: '(Dashboard)', icon: 'grid' },
@@ -32,7 +32,7 @@ export function AdminSidebar({ active = 'overview', interviewCount = 0, user }) 
       <div class="sidebar__profile">
         <span class="sidebar__avatar" aria-hidden="true">${esc(user?.initials ?? '')}</span>
         <span class="sidebar__who"><strong>${esc(user?.name ?? '')}</strong><span>${esc(user?.role ?? '')}</span></span>
-        <a class="icon-btn sidebar__logout" href="#/" aria-label="Çıkış yap — siteye dön">${icon('logout')}</a>
+        <a class="icon-btn sidebar__logout" href="#/" data-admin-logout aria-label="Çıkış yap — siteye dön">${icon('logout')}</a>
       </div>
     </aside>
     <div class="sidebar-scrim" data-sidebar-close></div>`;
