@@ -17,8 +17,6 @@
  * @typedef {{id:string, slug:string, title:string, speakerId:string, professionId:string, durationMin:number,
  *            views:number, featured:boolean, hero:boolean, status:('published'|'review'), publishedAt:string,
  *            videoUrl:(string|null), thumbnail:(string|null), description:string}} Interview
- * @typedef {{id:string, title:string, speakerId:(string|null), startsAt:string,
- *            status:('live'|'scheduled'|'ended'), viewers:number}} LiveStream
  */
 
 export const SCHEMAS = {
@@ -30,17 +28,12 @@ export const SCHEMAS = {
     durationMin: 'number', views: 'number', featured: 'boolean', hero: 'boolean',
     status: ['published', 'review'], publishedAt: 'string', videoUrl: 'string?', thumbnail: 'string?', description: 'string',
   },
-  liveStreams: {
-    id: 'string', title: 'string', speakerId: 'string?', startsAt: 'string',
-    status: ['live', 'scheduled', 'ended'], viewers: 'number',
-  },
 };
 
 /** Koleksiyon → [alan, hedef koleksiyon] ilişkileri */
 export const REFS = {
   professions: [['sectorId', 'sectors']],
   interviews: [['speakerId', 'speakers'], ['professionId', 'professions']],
-  liveStreams: [['speakerId', 'speakers']],
 };
 
 function checkType(type, value) {

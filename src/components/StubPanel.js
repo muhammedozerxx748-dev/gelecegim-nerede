@@ -1,4 +1,4 @@
-import { esc } from '../utils.js?v=46a065a8b77b';
+import { esc } from '../utils.js?v=a516e823d8f8';
 
 /** Adım 0 sayfa iskeleti: sayfanın hangi adımda hangi bölümlerle dolacağını gösterir. */
 export function StubPanel({ eyebrow, title, description, slots = [], extra = '' }) {
@@ -19,7 +19,6 @@ export function DataSummary(data) {
     ['Meslek', data.professions.length],
     ['Sektör', data.sectors.length],
     ['Konuşmacı', data.speakers.length],
-    ['Canlı yayın', data.liveStreams.length],
   ];
   return `<div class="stub__summary" aria-label="Yüklenen mock veri">${stats
     .map(([label, n]) => `<div class="card stub__stat"><strong>${n}</strong><span>${esc(label)}</span></div>`)

@@ -1,4 +1,4 @@
-import { esc } from '../utils.js?v=46a065a8b77b';
+import { esc } from '../utils.js?v=a516e823d8f8';
 
 /**
  * Genel tablo bileşeni.

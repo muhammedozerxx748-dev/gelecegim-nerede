@@ -1,80 +1,742 @@
 {
-  "title": "Bana Hangi Alan Uyar?",
-  "intro": "6 kısa soruyu yanıtla, ilgi alanlarına en yakın sektörü ve izlemen gereken röportajları görelim. Doğru ya da yanlış cevap yok.",
+  "title": "Kariyer ve İlgi Alanı Testi",
+  "intro": "Derslere, meraklarına ve günlük hayattaki tercihlerine göre hangi meslek alanlarını keşfedebileceğini gör. Yaklaşık 8–10 dakika ayırman yeterli. Doğru veya yanlış cevap yok.",
   "questions": [
     {
-      "id": "q1",
-      "text": "Boş zamanında en çok ne yapmaktan keyif alırsın?",
+      "id": "subject-matematik",
+      "subject": "Matematik",
+      "allowCustomSectors": false,
+      "text": "Matematikte bir sorunun çözümünü ezberlemek yerine neden öyle çözüldüğünü anlamak sana ne kadar ilginç geliyor?",
       "options": [
-        { "label": "Bilgisayarda bir şeyler kurcalamak, oyun ya da uygulama denemek", "scores": { "yazilim-teknoloji": 2, "muhendislik": 1 } },
-        { "label": "Çizim yapmak, tasarlamak, fotoğraf çekmek", "scores": { "tasarim-sanat": 2 } },
-        { "label": "İnsanlara yardım etmek, gönüllü işlerde yer almak", "scores": { "saglik-tip": 2, "hukuk": 1 } },
-        { "label": "Tartışmak, münazaraya katılmak", "scores": { "hukuk": 2, "girisimcilik": 1 } },
-        { "label": "Bir şeyler satmak ya da etkinlik organize etmek", "scores": { "girisimcilik": 2 } }
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "yazilim-teknoloji": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
       ]
     },
     {
-      "id": "q2",
-      "text": "Hangi ders sana daha çok hitap ediyor?",
+      "id": "subject-fizik",
+      "subject": "Fizik",
+      "allowCustomSectors": false,
+      "text": "Bir cismin neden hareket ettiğini ya da bir makinenin nasıl çalıştığını fizik üzerinden araştırmak hoşuna gider mi?",
       "options": [
-        { "label": "Matematik ve Fizik", "scores": { "muhendislik": 2, "yazilim-teknoloji": 1 } },
-        { "label": "Biyoloji ve Kimya", "scores": { "saglik-tip": 2 } },
-        { "label": "Görsel Sanatlar", "scores": { "tasarim-sanat": 2 } },
-        { "label": "Edebiyat ve Tarih", "scores": { "hukuk": 2 } },
-        { "label": "Bilişim Teknolojileri", "scores": { "yazilim-teknoloji": 2 } }
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "muhendislik": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
       ]
     },
     {
-      "id": "q3",
-      "text": "Bir grup projesinde genellikle hangi rolü üstlenirsin?",
+      "id": "subject-kimya",
+      "subject": "Kimya",
+      "allowCustomSectors": false,
+      "text": "Kimyada maddelerin nasıl tepkimeye girdiğini ve özelliklerinin nasıl değiştiğini öğrenmek seni ne kadar meraklandırır?",
       "options": [
-        { "label": "Ekibi yönlendiren lider", "scores": { "girisimcilik": 2, "hukuk": 1 } },
-        { "label": "Teknik problemi çözen kişi", "scores": { "muhendislik": 2, "yazilim-teknoloji": 1 } },
-        { "label": "Sunumu ve görselleri hazırlayan", "scores": { "tasarim-sanat": 2 } },
-        { "label": "Herkesi dinleyen ve destekleyen", "scores": { "saglik-tip": 2 } },
-        { "label": "Kuralları ve görev dağılımını netleştiren", "scores": { "hukuk": 2 } }
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "saglik-tip": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
       ]
     },
     {
-      "id": "q4",
-      "text": "Kendini hangi çalışma ortamında hayal ediyorsun?",
+      "id": "subject-biyoloji",
+      "subject": "Biyoloji",
+      "allowCustomSectors": false,
+      "text": "Canlıların nasıl yaşadığını, hücrelerin ve organların nasıl çalıştığını öğrenmek sana nasıl geliyor?",
       "options": [
-        { "label": "Hastane veya laboratuvar", "scores": { "saglik-tip": 2 } },
-        { "label": "Bilgisayar başında, teknoloji ofisinde", "scores": { "yazilim-teknoloji": 2 } },
-        { "label": "Atölye ya da tasarım stüdyosu", "scores": { "tasarim-sanat": 2 } },
-        { "label": "Sahada, üretim tesisinde veya test alanında", "scores": { "muhendislik": 2 } },
-        { "label": "Kendi şirketimde, esnek bir ortamda", "scores": { "girisimcilik": 2 } },
-        { "label": "Mahkeme salonu veya toplantı odası", "scores": { "hukuk": 2 } }
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "saglik-tip": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
       ]
     },
     {
-      "id": "q5",
-      "text": "Seni en çok ne motive eder?",
+      "id": "subject-bilisim",
+      "subject": "Bilişim",
+      "allowCustomSectors": false,
+      "text": "Bir uygulamanın arka planda nasıl çalıştığını çözmek ve küçük bir program yazmayı denemek ilgini çeker mi?",
       "options": [
-        { "label": "Yeni bir şey icat etmek", "scores": { "muhendislik": 1, "yazilim-teknoloji": 1, "girisimcilik": 1 } },
-        { "label": "İnsanların hayatına dokunmak", "scores": { "saglik-tip": 2 } },
-        { "label": "Adaletin sağlanmasına katkı vermek", "scores": { "hukuk": 2 } },
-        { "label": "Estetik ve güzel şeyler yaratmak", "scores": { "tasarim-sanat": 2 } },
-        { "label": "Kendi işimi kurup büyütmek", "scores": { "girisimcilik": 2 } }
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "yazilim-teknoloji": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
       ]
     },
     {
-      "id": "q6",
-      "text": "Bir problemle karşılaştığında ilk ne yaparsın?",
+      "id": "subject-teknik-tasarim",
+      "subject": "Teknik Tasarım",
+      "allowCustomSectors": false,
+      "text": "Bir köprünün, aracın ya da cihazın taslağını çizip daha sağlam çalışması için değişiklikler düşünmek hoşuna gider mi?",
       "options": [
-        { "label": "Adım adım, mantıkla çözerim", "scores": { "yazilim-teknoloji": 2, "muhendislik": 1 } },
-        { "label": "Farklı açılardan yaratıcı fikirler üretirim", "scores": { "tasarim-sanat": 2, "girisimcilik": 1 } },
-        { "label": "Araştırır, kanıt ve bilgi toplarım", "scores": { "hukuk": 1, "saglik-tip": 1 } },
-        { "label": "Hemen harekete geçip denerim", "scores": { "girisimcilik": 2, "muhendislik": 1 } }
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "muhendislik": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
       ]
+    },
+    {
+      "id": "subject-gorsel-sanatlar",
+      "subject": "Görsel Sanatlar",
+      "allowCustomSectors": false,
+      "text": "Bir fikri renkler, biçimler ve görüntülerle anlatmayı denemek seni ne kadar heyecanlandırır?",
+      "options": [
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "tasarim-sanat": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
+      ]
+    },
+    {
+      "id": "subject-edebiyat",
+      "subject": "Edebiyat",
+      "allowCustomSectors": false,
+      "text": "Bir hikâyenin karakterlerini, dilini ve anlatımını incelemek ya da kendi hikâyeni yazmak ilgini çeker mi?",
+      "options": [
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "tasarim-sanat": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
+      ]
+    },
+    {
+      "id": "subject-tarih",
+      "subject": "Tarih",
+      "allowCustomSectors": false,
+      "text": "Geçmişte yaşanan olayların nedenlerini ve bugünümüzü nasıl etkilediğini araştırmak sana ne kadar ilginç geliyor?",
+      "options": [
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "hukuk": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
+      ]
+    },
+    {
+      "id": "subject-felsefe",
+      "subject": "Felsefe",
+      "allowCustomSectors": false,
+      "text": "“Adil olan nedir?” gibi sorular üzerine farklı görüşleri tartışmak ve kendi gerekçeni kurmak hoşuna gider mi?",
+      "options": [
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "hukuk": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
+      ]
+    },
+    {
+      "id": "subject-ekonomi",
+      "subject": "Ekonomi",
+      "allowCustomSectors": false,
+      "text": "Fiyatların, bütçelerin ve insanların alışveriş kararlarının neden değiştiğini öğrenmek ilgini çeker mi?",
+      "options": [
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "girisimcilik": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
+      ]
+    },
+    {
+      "id": "subject-isletme",
+      "subject": "İşletme",
+      "allowCustomSectors": false,
+      "text": "Bir fikrin nasıl işe dönüşebileceğini, müşteri bulmayı ve bir ekibi yönetmeyi düşünmek sana ne kadar ilginç geliyor?",
+      "options": [
+        {
+          "label": "Çok ilgimi çekiyor",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Biraz ilgimi çekiyor",
+          "scores": {
+            "girisimcilik": 1
+          }
+        },
+        {
+          "label": "Pek ilgimi çekmiyor",
+          "scores": {}
+        },
+        {
+          "label": "Henüz denemedim, emin değilim",
+          "scores": {}
+        }
+      ]
+    },
+    {
+      "id": "scenario-proje",
+      "allowCustomSectors": true,
+      "text": "Bir arkadaş grubuyla küçük bir proje yapacaksınız. Hangi işi üstlenmek sana daha yakın?",
+      "options": [
+        {
+          "label": "Dijital araçlarla projenin çalışan bir örneğini hazırlamak",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "İnsanların ihtiyaçlarını araştırıp sağlıkla ilgili bilgileri incelemek",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Projenin görsel dilini ve sunumunu tasarlamak",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Kuralları ve farklı görüşleri inceleyip ortak bir yol bulmak",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Nasıl yapılacağını planlayıp fiziksel bir model kurmak",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Görevleri ve bütçeyi planlayıp ekibi bir araya getirmek",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "Projeyi {sector} alanındaki bilgilerimle geliştirmek"
+    },
+    {
+      "id": "scenario-sorun",
+      "allowCustomSectors": true,
+      "text": "Günlük hayatta bir şey düzgün çalışmadığında hangisini yapmaya daha yatkınsın?",
+      "options": [
+        {
+          "label": "İnsanları nasıl etkilediğini anlamaya çalışırım",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Daha anlaşılır bir kullanım biçimi hayal ederim",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Kuralların ve sorumlulukların ne dediğine bakarım",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Parçaları ve ölçüleri inceleyerek nedeni ararım",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Çözümün uygulanması için kimlerle konuşmam gerektiğini düşünürüm",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "İşleyişteki mantık hatasını bulmaya çalışırım",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "Soruna {sector} alanından yaklaşarak çözüm aramak"
+    },
+    {
+      "id": "scenario-ortam",
+      "allowCustomSectors": true,
+      "text": "Bir günlük bir meslek deneyimi seçebilseydin hangisini denemek isterdin?",
+      "options": [
+        {
+          "label": "Bir tasarım stüdyosunda görsel üretmeyi",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Bir hukuk ekibiyle bir dosyayı değerlendirmeyi",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Bir mühendislik ekibiyle prototip denemeyi",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Yeni bir girişim için müşteri görüşmeleri yapmayı",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Bir yazılım ekibiyle uygulama geliştirmeyi",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "Bir sağlık ekibiyle araştırma sonuçlarını incelemeyi",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "{sector} alanındaki bir ekibin çalışmasına katılmak"
+    },
+    {
+      "id": "scenario-ogrenme",
+      "allowCustomSectors": true,
+      "text": "Yeni bir konuyu öğrenirken seni en çok ne canlı tutar?",
+      "options": [
+        {
+          "label": "Bir iddianın gerekçelerini ve karşı görüşleri tartmak",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Bilgiyi kullanarak çalışan bir düzenek kurmak",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Öğrendiklerimi gerçek bir iş fırsatına dönüştürmek",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Bir algoritmayı adım adım çözmek",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "Bir deneyin canlılar üzerindeki etkisini anlamak",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Bir fikri özgün bir biçimde ifade etmek",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "Konunun {sector} alanında nasıl kullanıldığını görmek"
+    },
+    {
+      "id": "scenario-karar",
+      "allowCustomSectors": true,
+      "text": "Önemli bir karar verirken hangi yaklaşım sana daha yakın?",
+      "options": [
+        {
+          "label": "Seçeneklerin işe yarayıp yaramayacağını ölçerim",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Maliyetleri, fırsatları ve uygulanabilirliği karşılaştırırım",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Verileri düzenleyip örüntülere bakarım",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "İnsanların iyilik hâline etkisini düşünürüm",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Farklı ve yaratıcı seçenekler ararım",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Hakkaniyetli olup olmadığını ve kuralları incelerim",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "Kararı {sector} alanının ölçütleriyle değerlendirmek"
+    },
+    {
+      "id": "scenario-basari",
+      "allowCustomSectors": true,
+      "text": "Bir çalışmanın sonunda hangi sonuç seni daha çok mutlu eder?",
+      "options": [
+        {
+          "label": "Bir fikrin insanlara ulaşan sürdürülebilir bir işe dönüşmesi",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Kullanılabilir bir dijital araç ortaya çıkması",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "Birinin sağlıkla ilgili bir sorusuna açıklık getirilmesi",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "İnsanların beğendiği özgün bir tasarım çıkması",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Karmaşık bir anlaşmazlığın adil biçimde çözülmesi",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Bir yapının veya cihazın güvenilir çalışması",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "{sector} alanında işe yarayan bir sonuç elde etmek"
+    },
+    {
+      "id": "scenario-merak",
+      "allowCustomSectors": true,
+      "text": "Boş bir öğleden sonra kendi seçtiğin bir şeyle uğraşacaksın. Hangisi daha çekici?",
+      "options": [
+        {
+          "label": "Basit bir uygulamanın nasıl yapıldığını öğrenmek",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "İnsan vücuduyla ilgili bir bilim yazısı okumak",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Bir afiş, çizim ya da kısa hikâye hazırlamak",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Tarihsel bir olayın farklı anlatımlarını karşılaştırmak",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Bir mekanizmanın modelini kurup denemek",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Küçük bir iş fikri için pazar araştırması yapmak",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "{sector} alanında merak ettiğim bir konuyu araştırmak"
+    },
+    {
+      "id": "scenario-gelecek",
+      "allowCustomSectors": true,
+      "text": "İleride yapacağın işte hangisinin daha sık olmasını istersin?",
+      "options": [
+        {
+          "label": "Bilimsel bilgiyi kullanarak insanların sağlığına katkı vermek",
+          "scores": {
+            "saglik-tip": 3
+          }
+        },
+        {
+          "label": "Fikirleri görsel veya sözel eserler hâline getirmek",
+          "scores": {
+            "tasarim-sanat": 3
+          }
+        },
+        {
+          "label": "Hakları gözeterek anlaşmazlıkları değerlendirmek",
+          "scores": {
+            "hukuk": 3
+          }
+        },
+        {
+          "label": "Somut sistemler tasarlayıp test etmek",
+          "scores": {
+            "muhendislik": 3
+          }
+        },
+        {
+          "label": "Bir ekiple yeni bir ürün veya hizmet geliştirmek",
+          "scores": {
+            "girisimcilik": 3
+          }
+        },
+        {
+          "label": "Dijital sistemler geliştirmek ve sorunlarını çözmek",
+          "scores": {
+            "yazilim-teknoloji": 3
+          }
+        },
+        {
+          "label": "Şu an emin değilim",
+          "scores": {},
+          "neutral": true
+        }
+      ],
+      "customOptionTemplate": "{sector} alanındaki çalışmalarda yer almak"
     }
   ],
   "results": {
-    "yazilim-teknoloji": "Mantık kurmayı ve teknolojiyle bir şeyler üretmeyi seviyorsun. Yazılım ve teknoloji alanındaki meslekler sana çok uygun olabilir.",
-    "saglik-tip": "İnsanlara yardım etmek ve bilimle uğraşmak seni motive ediyor. Sağlık ve tıp alanı sana uygun görünüyor.",
-    "tasarim-sanat": "Yaratıcılığın ve estetik bakışın öne çıkıyor. Tasarım ve sanat alanındaki meslekleri keşfetmelisin.",
-    "hukuk": "Adalet duygun, iletişim ve analiz becerilerin güçlü. Hukuk alanı sana uygun olabilir.",
-    "muhendislik": "Sayısal düşünmeyi ve somut problemleri çözmeyi seviyorsun. Mühendislik alanı sana uygun görünüyor.",
-    "girisimcilik": "Liderlik etmeyi, risk almayı ve yeni fikirleri hayata geçirmeyi seviyorsun. Girişimcilik sana uygun olabilir."
+    "yazilim-teknoloji": "Mantık kurma, dijital araçlar ve problem çözme ilgilerin öne çıkıyor. Yazılım ve teknoloji mesleklerini keşfedebilirsin.",
+    "saglik-tip": "Canlıları anlamaya ve insanların sağlığına katkı sunmaya yönelik ilgin öne çıkıyor. Sağlık ve tıp alanındaki meslekleri inceleyebilirsin.",
+    "tasarim-sanat": "Fikirleri görsel veya sözel yollarla ifade etme ilgin öne çıkıyor. Tasarım ve sanat alanındaki farklı çalışma biçimlerini keşfedebilirsin.",
+    "hukuk": "Gerekçeleri tartma, kuralları anlama ve adil çözümler arama ilgin öne çıkıyor. Hukuk alanındaki meslekleri inceleyebilirsin.",
+    "muhendislik": "Somut sistemlerin nasıl çalıştığını anlama ve onları geliştirme ilgin öne çıkıyor. Mühendislik alanındaki meslekleri keşfedebilirsin.",
+    "girisimcilik": "Fikirleri uygulanabilir işlere dönüştürme ve ekiplerle ilerleme ilgin öne çıkıyor. Girişimcilik alanındaki meslekleri inceleyebilirsin."
   }
 }

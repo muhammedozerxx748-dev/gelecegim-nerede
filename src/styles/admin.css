@@ -75,9 +75,9 @@
 .donut-list__track { height: 6px; border-radius: var(--radius-pill); background: var(--color-surface-muted); overflow: hidden; }
 .donut-list__track span { display: block; height: 100%; border-radius: var(--radius-pill); }
 
-/* ---------- 3. Satır: Tablo + Canlı Yayın Akışı ---------- */
+/* ---------- Son röportajlar tablosu ---------- */
 .admin-bottom {
-  display: grid; grid-template-columns: minmax(0, 2.75fr) minmax(250px, 1fr); align-items: start; gap: var(--space-5);
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-5);
 }
 .admin-card-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;

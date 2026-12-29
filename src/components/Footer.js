@@ -1,4 +1,4 @@
-import { Logo } from './Logo.js?v=46a065a8b77b';
+import { Logo } from './Logo.js?v=a516e823d8f8';
 
 export function Footer() {
   const year = new Date().getFullYear();

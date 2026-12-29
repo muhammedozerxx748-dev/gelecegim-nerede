@@ -1,5 +1,5 @@
-import { StubPanel } from '../components/StubPanel.js?v=46a065a8b77b';
-import { Button } from '../components/Button.js?v=46a065a8b77b';
+import { StubPanel } from '../components/StubPanel.js?v=a516e823d8f8';
+import { Button } from '../components/Button.js?v=a516e823d8f8';
 
 export default {
   title: 'Sayfa bulunamadı',

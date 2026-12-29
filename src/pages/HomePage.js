@@ -1,10 +1,10 @@
-import { esc, formatCount } from '../utils.js?v=46a065a8b77b';
-import { icon } from '../assets/icons.js?v=46a065a8b77b';
-import { Button } from '../components/Button.js?v=46a065a8b77b';
-import { Chip } from '../components/Badge.js?v=46a065a8b77b';
-import { InterviewCard } from '../components/Card.js?v=46a065a8b77b';
-import { VideoPlayer } from '../components/VideoPlayer.js?v=46a065a8b77b';
-import { filterInterviews } from '../data/queries.js?v=46a065a8b77b';
+import { esc, formatCount } from '../utils.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { Button } from '../components/Button.js?v=a516e823d8f8';
+import { Chip } from '../components/Badge.js?v=a516e823d8f8';
+import { InterviewCard } from '../components/Card.js?v=a516e823d8f8';
+import { VideoPlayer } from '../components/VideoPlayer.js?v=a516e823d8f8';
+import { filterInterviews } from '../data/queries.js?v=a516e823d8f8';
 
 const SECTION_ID = 'roportajlar-bolumu';
 
@@ -16,7 +16,7 @@ const HERO_TAGS = [
 
 function quizInfo(data) {
   const count = data.quiz.questions.length;
-  const minutes = Math.max(1, Math.ceil(count / 3));
+  const minutes = Math.max(1, Math.ceil(count / 2));
   return `${count} soru · Yaklaşık ${minutes} dakika`;
 }
 

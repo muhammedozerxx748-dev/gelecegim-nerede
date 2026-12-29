@@ -1,10 +1,10 @@
-import { esc } from '../utils.js?v=46a065a8b77b';
-import { icon } from '../assets/icons.js?v=46a065a8b77b';
-import { Button } from '../components/Button.js?v=46a065a8b77b';
-import { InterviewCard } from '../components/Card.js?v=46a065a8b77b';
-import { scoreQuiz, getQuizReasons } from '../data/queries.js?v=46a065a8b77b';
-import { QuizExplanation } from '../components/QuizExplanation.js?v=46a065a8b77b';
-import { recordCompletedTest } from '../data/index.js?v=46a065a8b77b';
+import { esc } from '../utils.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { Button } from '../components/Button.js?v=a516e823d8f8';
+import { InterviewCard } from '../components/Card.js?v=a516e823d8f8';
+import { scoreQuiz, getQuizReasons } from '../data/queries.js?v=a516e823d8f8';
+import { QuizExplanation } from '../components/QuizExplanation.js?v=a516e823d8f8';
+import { recordCompletedTest } from '../data/index.js?v=a516e823d8f8';
 
 const LETTERS = 'ABCDEFGHIJKLMNOP'.split('');
 
@@ -27,6 +27,7 @@ function renderQuestionStep(quiz, step, answers) {
         </div>
       </div>
 
+      ${q.subject ? `<p class="quiz-subject">${esc(q.subject)}</p>` : ''}
       <h2 class="quiz-question" id="quiz-q-title">${esc(q.text)}</h2>
 
       <div class="quiz-options" role="radiogroup" aria-labelledby="quiz-q-title">
@@ -62,6 +63,15 @@ function renderResult(data, answers) {
     answers,
   );
   const { topSector, secondSector, summaryText, ranked, matchingProfessions, recommendedInterviews } = result;
+  if (!topSector) return `
+    <section class="card quiz-winner">
+      <h2>Henüz belirgin bir ilgi alanı çıkmadı</h2>
+      <p class="quiz-winner__desc">Daha fazla alanı deneyimledikten sonra testi yeniden çözebilir veya meslekleri kendin keşfedebilirsin.</p>
+      <div class="quiz-winner__actions">
+        ${Button({ label: 'Meslekleri Keşfet', href: '#/alan' })}
+        <button class="btn btn--outline" type="button" data-quiz-restart>Testi Yeniden Çöz</button>
+      </div>
+    </section>`;
   const accent = topSector.colorToken ? `var(${topSector.colorToken})` : 'var(--brand-blue)';
   const topThree = ranked.slice(0, 3);
 
@@ -128,7 +138,7 @@ function renderResult(data, answers) {
 }
 
 export default {
-  title: 'Bana Hangi Alan Uyar?',
+  title: 'Kariyer ve İlgi Alanı Testi',
 
   render({ data }) {
     const { quiz } = data;

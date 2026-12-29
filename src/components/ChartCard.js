@@ -1,4 +1,4 @@
-import { esc, formatViews } from '../utils.js?v=46a065a8b77b';
+import { esc, formatViews } from '../utils.js?v=a516e823d8f8';
 
 /** Noktalar arasından aşma yapmayan yumuşak kübik Bezier yolu üretir. */
 function smoothPath(points) {

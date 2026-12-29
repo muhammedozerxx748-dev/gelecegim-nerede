@@ -7,18 +7,18 @@ import {
   localIsoDate,
   extractYouTubeId,
   getYouTubeThumbnail,
-} from '../utils.js?v=46a065a8b77b';
-import { icon } from '../assets/icons.js?v=46a065a8b77b';
-import { Button } from '../components/Button.js?v=46a065a8b77b';
-import { Badge } from '../components/Badge.js?v=46a065a8b77b';
-import { ChartCard } from '../components/ChartCard.js?v=46a065a8b77b';
-import { DataTable } from '../components/DataTable.js?v=46a065a8b77b';
-import { ADMIN_NAV } from '../components/AdminSidebar.js?v=46a065a8b77b';
-import { StubPanel } from '../components/StubPanel.js?v=46a065a8b77b';
-import { databaseStatus } from '../data/remoteStore.js?v=46a065a8b77b';
-import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js?v=46a065a8b77b';
-import { prepareCoverImage } from '../components/coverImage.js?v=46a065a8b77b';
-import { normalize } from '../data/queries.js?v=46a065a8b77b';
+} from '../utils.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { Button } from '../components/Button.js?v=a516e823d8f8';
+import { Badge } from '../components/Badge.js?v=a516e823d8f8';
+import { ChartCard } from '../components/ChartCard.js?v=a516e823d8f8';
+import { DataTable } from '../components/DataTable.js?v=a516e823d8f8';
+import { ADMIN_NAV } from '../components/AdminSidebar.js?v=a516e823d8f8';
+import { StubPanel } from '../components/StubPanel.js?v=a516e823d8f8';
+import { databaseStatus } from '../data/remoteStore.js?v=a516e823d8f8';
+import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js?v=a516e823d8f8';
+import { prepareCoverImage } from '../components/coverImage.js?v=a516e823d8f8';
+import { normalize } from '../data/queries.js?v=a516e823d8f8';
 import {
   addInterview,
   updateInterview,
@@ -29,9 +29,6 @@ import {
   saveSector,
   saveStudent,
   removeStudent,
-  addLiveStream,
-  updateLiveStream,
-  removeLiveStream,
   addComment,
   setCommentStatus,
   removeComment,
@@ -40,7 +37,7 @@ import {
   saveAdminProfile,
   exportRealStoreSnapshot,
   initializeDatabase,
-} from '../data/index.js?v=46a065a8b77b';
+} from '../data/index.js?v=a516e823d8f8';
 import {
   renderSpeakersSection,
   renderSpeakerModal,
@@ -54,8 +51,6 @@ import {
   renderQuizQuestionModal,
   renderQuizExplanationPreview,
   renderQuizResultsModal,
-  renderLiveSection,
-  renderEnhancedLiveModal,
   renderCommentsSection,
   renderCommentModal,
   renderReportsSection,
@@ -64,7 +59,7 @@ import {
   renderNotificationsModal,
   triggerDownload,
   buildInterviewsCsv,
-} from './adminSections.js?v=46a065a8b77b';
+} from './adminSections.js?v=a516e823d8f8';
 
 const MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
@@ -274,33 +269,6 @@ function renderInterviewsTable(rows, queryText = '', limit = 0) {
   });
 }
 
-function renderLiveStreamsList(liveStreams = []) {
-  if (!liveStreams.length) {
-    return `<li class="admin-empty">Planlanmış canlı yayın bulunmuyor.</li>`;
-  }
-  return liveStreams
-    .map((ls) => {
-      const tone = ls.status === 'live' ? 'accent' : ls.status === 'scheduled' ? 'primary' : 'success';
-      const iconName = ls.status === 'live' ? 'radio' : ls.status === 'scheduled' ? 'calendar' : 'check-square';
-      const statusLabel =
-        ls.status === 'live'
-          ? `Canlı Yayında • ${formatCount(ls.viewers)} izleyici`
-          : ls.status === 'scheduled'
-            ? `${formatDate(ls.startsAt)} • Planlandı`
-            : `${formatDate(ls.startsAt)} • Tamamlandı (${formatCount(ls.viewers)} izlenme)`;
-      const who = ls.speaker?.name ? ` • ${ls.speaker.name}` : '';
-      return `
-        <li class="event-item">
-          <span class="event-item__icon event-item__icon--${tone}">${icon(iconName, { size: 18 })}</span>
-          <div class="event-item__body">
-            <strong>${esc(ls.title)}</strong>
-            <span>${esc(statusLabel + who)}</span>
-          </div>
-        </li>`;
-    })
-    .join('');
-}
-
 function renderYouTubePreviewBox(rawUrl, forceError = false) {
   const trimmed = String(rawUrl ?? '').trim();
   if (!trimmed) {
@@ -439,7 +407,6 @@ function renderAnalyticsModal(item, shareCount = 0) {
 
 function renderOverviewSection(data, { queryText = '', showAllRows = false } = {}) {
   const adminInterviews = data.adminViews.interviews;
-  const adminLiveStreams = data.adminViews.liveStreams;
   const limit = showAllRows ? 0 : 5;
 
   return `
@@ -471,15 +438,6 @@ function renderOverviewSection(data, { queryText = '', showAllRows = false } = {
           </div>
         </section>
 
-        <section class="card admin-events-card" aria-labelledby="events-card-title">
-          <div class="card__body">
-            <div class="admin-card-head">
-              <h2 id="events-card-title" class="card__title">Canlı Yayın Akışı & Etkinlikler</h2>
-              <a class="link-btn" href="#/admin/live">Planlayıcı${icon('arrow-right', { size: 14 })}</a>
-            </div>
-            <ul class="event-list" data-admin-events>${renderLiveStreamsList(adminLiveStreams)}</ul>
-          </div>
-        </section>
       </div>
     </div>`;
 }
@@ -547,8 +505,6 @@ function renderActiveAdminSection(section, data, uiState = {}) {
       return renderStudentsSection(data, queryText);
     case 'tests':
       return renderTestsSection(data);
-    case 'live':
-      return renderLiveSection(data, queryText);
     case 'comments':
       return renderCommentsSection(data, queryText, commentFilter);
     case 'reports':
@@ -607,8 +563,7 @@ export default {
       if (notifDot) {
         const pendingVideos = data.adminViews.interviews.filter((i) => i.status === 'review').length;
         const pendingComments = (data.adminViews.comments || []).filter((c) => c.status === 'review').length;
-        const activeLives = data.adminViews.liveStreams.filter((l) => l.status !== 'ended').length;
-        notifDot.hidden = !(pendingVideos > 0 || pendingComments > 0 || activeLives > 0);
+        notifDot.hidden = !(pendingVideos > 0 || pendingComments > 0);
       }
 
       const user = data.admin?.user;
@@ -764,10 +719,6 @@ export default {
           openModal(renderInterviewFormModal(data.sectors), actionEl);
           return;
         }
-        if (act === 'new-live') {
-          openModal(renderEnhancedLiveModal(), actionEl);
-          return;
-        }
         if (act === 'new-speaker') {
           openModal(renderSpeakerModal(), actionEl);
           return;
@@ -882,27 +833,6 @@ export default {
         return;
       }
 
-      const liveStatusBtn = e.target.closest('[data-live-status]');
-      if (liveStatusBtn) {
-        updateLiveStream(liveStatusBtn.dataset.liveStatus, { status: liveStatusBtn.dataset.nextStatus });
-        refreshViews();
-        return;
-      }
-
-      const editLiveBtn = e.target.closest('[data-edit-live]');
-      if (editLiveBtn) {
-        const ls = data.adminViews.liveStreams.find((l) => l.id === editLiveBtn.dataset.editLive);
-        if (ls) openModal(renderEnhancedLiveModal(ls), editLiveBtn);
-        return;
-      }
-
-      const removeLiveBtn = e.target.closest('[data-remove-live]');
-      if (removeLiveBtn) {
-        removeLiveStream(removeLiveBtn.dataset.removeLive);
-        refreshViews();
-        return;
-      }
-
       const commentChip = section === 'comments' ? e.target.closest('[data-chip]') : null;
       if (commentChip) {
         uiState.commentFilter = commentChip.dataset.chip;
@@ -1013,29 +943,6 @@ export default {
       if (interviewForm) {
         e.preventDefault();
         saveInterviewForm(interviewForm);
-        return;
-      }
-
-      const liveForm = e.target.closest('[data-live-form]');
-      if (liveForm) {
-        e.preventDefault();
-        const fd = new FormData(liveForm);
-        const title = String(fd.get('title') ?? '').trim();
-        const startsAt = String(fd.get('startsAt') ?? '').trim();
-        const time = String(fd.get('time') ?? '20:00').trim();
-        const speakerName = String(fd.get('speakerName') ?? '').trim();
-        const status = String(fd.get('status') ?? 'scheduled');
-        const viewers = Number(fd.get('viewers')) || 0;
-        const editingId = liveForm.dataset.editingId;
-        if (title && startsAt) {
-          if (editingId) {
-            updateLiveStream(editingId, { title, startsAt, time, speakerName, status, viewers });
-          } else {
-            addLiveStream({ title, startsAt, time, speakerName, status, viewers });
-          }
-          closeModal();
-          refreshViews();
-        }
         return;
       }
 

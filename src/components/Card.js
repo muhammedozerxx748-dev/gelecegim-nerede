@@ -1,6 +1,6 @@
-import { esc, formatViews, formatDuration } from '../utils.js?v=46a065a8b77b';
-import { icon } from '../assets/icons.js?v=46a065a8b77b';
-import { Badge } from './Badge.js?v=46a065a8b77b';
+import { esc, formatViews, formatDuration } from '../utils.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { Badge } from './Badge.js?v=a516e823d8f8';
 
 /** Genel amaçlı kart kabı. */
 export function Card({ title = '', body = '', className = '' } = {}) {

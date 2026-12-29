@@ -1,12 +1,12 @@
-import { esc, formatCount, formatViews, formatDate, initials, localIsoDate } from '../utils.js?v=46a065a8b77b';
-import { icon } from '../assets/icons.js?v=46a065a8b77b';
-import { Button } from '../components/Button.js?v=46a065a8b77b';
-import { Badge, Chip } from '../components/Badge.js?v=46a065a8b77b';
-import { ChartCard } from '../components/ChartCard.js?v=46a065a8b77b';
-import { DataTable } from '../components/DataTable.js?v=46a065a8b77b';
-import { normalize, getQuizReasons } from '../data/queries.js?v=46a065a8b77b';
-import { databaseStatus } from '../data/remoteStore.js?v=46a065a8b77b';
-import { QuizExplanation } from '../components/QuizExplanation.js?v=46a065a8b77b';
+import { esc, formatCount, formatViews, formatDate, initials } from '../utils.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { Button } from '../components/Button.js?v=a516e823d8f8';
+import { Badge, Chip } from '../components/Badge.js?v=a516e823d8f8';
+import { ChartCard } from '../components/ChartCard.js?v=a516e823d8f8';
+import { DataTable } from '../components/DataTable.js?v=a516e823d8f8';
+import { normalize, getQuizReasons } from '../data/queries.js?v=a516e823d8f8';
+import { databaseStatus } from '../data/remoteStore.js?v=a516e823d8f8';
+import { QuizExplanation } from '../components/QuizExplanation.js?v=a516e823d8f8';
 
 
 
@@ -310,7 +310,7 @@ export function renderSectorModal(editing = null, quizResult = '') {
           <label for="sc-result">Kariyer Testi Sonuç Metni</label>
           <textarea id="sc-result" name="quizResult" rows="3" placeholder="Test bu sektörü önerdiğinde kullanıcıya gösterilecek açıklama (boş bırakılırsa otomatik metin üretilir).">${esc(quizResult)}</textarea>
         </div>
-        ${isEdit ? '' : `<p class="admin-form__hint">Kaydettiğinizde Kariyer Testi'nin 6 sorusuna bu sektör için otomatik birer seçenek eklenir; sorular Kariyer Testleri modülünden düzenlenebilir.</p>`}
+        ${isEdit ? '' : `<p class="admin-form__hint">Kaydettiğinizde Kariyer Testi'nin senaryo sorularına bu sektör için otomatik birer seçenek eklenir; sorular Kariyer Testleri modülünden düzenlenebilir.</p>`}
         <div class="modal-dialog__foot">
           <button class="btn btn--outline" type="button" data-modal-close>İptal</button>
           <button class="btn btn--accent" type="submit">${isEdit ? 'Değişiklikleri Kaydet' : 'Sektörü Ekle'}</button>
@@ -626,125 +626,6 @@ export function renderQuizResultsModal(sectors, results = {}) {
 }
 
 /* ==========================================================================
-   5. CANLI YAYIN PLANLAYICI (#/admin/live)
-   ========================================================================== */
-export function renderLiveSection(data, queryText = '') {
-  const streams = data.adminViews.liveStreams || [];
-  const q = normalize(queryText).trim();
-  const filtered = q
-    ? streams.filter((l) => normalize([l.title, l.speaker?.name, l.status].join(' ')).includes(q))
-    : streams;
-
-  const liveNow = streams.filter((l) => l.status === 'live').length;
-  const scheduled = streams.filter((l) => l.status === 'scheduled').length;
-  const ended = streams.filter((l) => l.status === 'ended').length;
-
-  const columns = [
-    { key: 'title', label: 'Yayın Başlığı', render: (r) => `<strong class="admin-table__title">${esc(r.title)}</strong>` },
-    { key: 'speaker', label: 'Konuşmacı / Uzman', render: (r) => `<span class="admin-table__speaker">${esc(r.speaker?.name || 'Genel Oturum')}</span>` },
-    { key: 'startsAt', label: 'Tarih', render: (r) => `<span class="admin-table__date">${formatDate(r.startsAt)}</span>` },
-    { key: 'viewers', label: 'İzleyici', render: (r) => `<span class="admin-table__views">${r.viewers > 0 ? formatCount(r.viewers) : '—'}</span>` },
-    {
-      key: 'status',
-      label: 'Durum',
-      render: (r) =>
-        r.status === 'live'
-          ? Badge('Canlı Yayında', 'accent')
-          : r.status === 'scheduled'
-            ? Badge('Planlandı', 'primary')
-            : Badge('Tamamlandı', 'success'),
-    },
-    {
-      key: 'actions',
-      label: 'İşlemler',
-      render: (r) => `
-        <div class="admin-table__actions">
-          ${r.status === 'scheduled'
-            ? `<button class="btn btn--outline btn--xs btn--approve" type="button" data-live-status="${esc(r.id)}" data-next-status="live">Canlı Başlat</button>`
-            : r.status === 'live'
-              ? `<button class="btn btn--outline btn--xs btn--approve" type="button" data-live-status="${esc(r.id)}" data-next-status="ended">Tamamla</button>`
-              : ''}
-          <button class="btn btn--outline btn--xs" type="button" data-edit-live="${esc(r.id)}">Düzenle</button>
-          <button class="btn btn--outline btn--xs" type="button" data-remove-live="${esc(r.id)}">Kaldır</button>
-        </div>`,
-    },
-  ];
-
-  return `
-    <div class="admin-dashboard">
-      ${renderMiniKpis([
-        { label: 'Aktif Canlı Yayın', value: formatCount(liveNow), sub: liveNow ? 'Şu an yayında' : 'Aktif yayın yok', icon: 'radio', tone: 'accent' },
-        { label: 'Planlanan Yayınlar', value: formatCount(scheduled), sub: 'Yaklaşan etkinlikler', icon: 'calendar', tone: 'primary' },
-        { label: 'Tamamlanan Yayınlar', value: formatCount(ended), sub: 'Arşivlenen oturumlar', icon: 'check-square', tone: 'success' },
-      ])}
-      <section class="card admin-table-card">
-        <div class="card__body">
-          <div class="admin-card-head">
-            <h2 class="card__title">Canlı Yayın Planlayıcı (${streams.length})</h2>
-            ${Button({ label: 'Canlı Yayın Oluştur', variant: 'primary', size: 'sm', iconName: 'plus', attrs: 'data-action="new-live"' })}
-          </div>
-          ${filtered.length
-            ? DataTable({ columns, rows: filtered, caption: 'Canlı Yayın Planlama Listesi' })
-            : `<p class="admin-empty">${esc(q ? 'Aramana uygun canlı yayın bulunamadı.' : 'Planlanmış canlı yayın bulunmuyor.')}</p>`}
-        </div>
-      </section>
-    </div>`;
-}
-
-export function renderEnhancedLiveModal(editing = null) {
-  const isEdit = Boolean(editing);
-  const tomorrow = localIsoDate(new Date(Date.now() + 86400000));
-  const datePart = editing?.startsAt ? String(editing.startsAt).slice(0, 10) : tomorrow;
-  const timeMatch = editing?.startsAt ? String(editing.startsAt).match(/T(\d{2}:\d{2})/) : null;
-  const timePart = timeMatch ? timeMatch[1] : '20:00';
-  const curStatus = editing?.status ?? 'scheduled';
-
-  return `
-    <div class="modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-      <div class="modal-dialog__head">
-        <h2 id="admin-modal-title">${isEdit ? 'Canlı Yayını Düzenle' : 'Canlı Yayın Oluştur'}</h2>
-        <button class="icon-btn" type="button" aria-label="Pencereyi kapat" data-modal-close>${icon('x', { size: 20 })}</button>
-      </div>
-      <form class="admin-form" data-live-form data-editing-id="${esc(editing?.id ?? '')}">
-        <div class="admin-form__field">
-          <label for="l-title">Yayın Başlığı *</label>
-          <input id="l-title" name="title" type="text" required placeholder="Örn: Mühendislik Tercih Soru-Cevap" value="${esc(editing?.title ?? '')}">
-        </div>
-        <div class="admin-form__field">
-          <label for="l-speaker">Konuşmacı / Uzman Adı (İsteğe Bağlı)</label>
-          <input id="l-speaker" name="speakerName" type="text" placeholder="Örn: Prof. Dr. Deniz Aydın" value="${esc(editing?.speaker?.name ?? '')}">
-        </div>
-        <div class="admin-form__row admin-form__row--3">
-          <div class="admin-form__field">
-            <label for="l-date">Yayın Tarihi *</label>
-            <input id="l-date" name="startsAt" type="date" required value="${esc(datePart)}">
-          </div>
-          <div class="admin-form__field">
-            <label for="l-time">Saat</label>
-            <input id="l-time" name="time" type="time" value="${esc(timePart)}">
-          </div>
-          <div class="admin-form__field">
-            <label for="l-status">Durum</label>
-            <select id="l-status" name="status">
-              <option value="scheduled"${curStatus === 'scheduled' ? ' selected' : ''}>Planlandı</option>
-              <option value="live"${curStatus === 'live' ? ' selected' : ''}>Canlı Yayında</option>
-              <option value="ended"${curStatus === 'ended' ? ' selected' : ''}>Tamamlandı</option>
-            </select>
-          </div>
-        </div>
-        <div class="admin-form__field">
-          <label for="l-viewers">İzleyici / Katılımcı Sayısı</label>
-          <input id="l-viewers" name="viewers" type="number" min="0" value="${editing?.viewers ?? 0}">
-        </div>
-        <div class="modal-dialog__foot">
-          <button class="btn btn--outline" type="button" data-modal-close>İptal</button>
-          <button class="btn btn--primary" type="submit">${isEdit ? 'Değişiklikleri Kaydet' : 'Yayını Planla'}</button>
-        </div>
-      </form>
-    </div>`;
-}
-
-/* ==========================================================================
    6. YORUMLAR & GERİ BİLDİRİMLER (#/admin/comments)
    ========================================================================== */
 export function renderCommentsSection(data, queryText = '', filterStatus = 'all') {
@@ -1038,10 +919,6 @@ export function renderSettingsSection(data, savedNotice = false) {
                 <dd><strong>${(data.adminViews.students || []).length}</strong></dd>
               </div>
               <div class="admin-status-list__row">
-                <dt>Planlanan Canlı Yayın</dt>
-                <dd><strong>${data.adminViews.liveStreams.length}</strong></dd>
-              </div>
-              <div class="admin-status-list__row">
                 <dt>Kullanıcı Geri Bildirimi</dt>
                 <dd><strong>${(data.adminViews.comments || []).length}</strong></dd>
               </div>
@@ -1066,7 +943,6 @@ export function renderSettingsSection(data, savedNotice = false) {
 export function renderNotificationsModal(data) {
   const pendingVideos = data.adminViews.interviews.filter((i) => i.status === 'review');
   const pendingComments = (data.adminViews.comments || []).filter((c) => c.status === 'review');
-  const upcomingLives = data.adminViews.liveStreams.filter((l) => l.status !== 'ended');
 
   const items = [];
   if (pendingVideos.length) {
@@ -1087,16 +963,6 @@ export function renderNotificationsModal(data) {
       href: '#/admin/comments',
     });
   }
-  if (upcomingLives.length) {
-    items.push({
-      tone: 'success',
-      icon: 'radio',
-      title: `${upcomingLives.length} aktif / planlanmış canlı yayın bulunuyor`,
-      sub: upcomingLives[0].title,
-      href: '#/admin/live',
-    });
-  }
-
   return `
     <div class="modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
       <div class="modal-dialog__head">

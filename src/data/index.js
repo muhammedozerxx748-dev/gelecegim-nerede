@@ -1,20 +1,19 @@
-import { readRemoteState, queueRemoteState, recordRemoteMetric, initializeRemoteState } from './remoteStore.js?v=46a065a8b77b';
-import { validateAll } from './schema.js?v=46a065a8b77b';
-import { normalize } from './queries.js?v=46a065a8b77b';
+import { readRemoteState, queueRemoteState, recordRemoteMetric, initializeRemoteState } from './remoteStore.js?v=a516e823d8f8';
+import { validateAll } from './schema.js?v=a516e823d8f8';
+import { normalize } from './queries.js?v=a516e823d8f8';
 import {
   localIsoDate,
   initials,
   extractYouTubeId,
   normalizeYouTubeUrl,
   getYouTubeThumbnail,
-} from '../utils.js?v=46a065a8b77b';
+} from '../utils.js?v=a516e823d8f8';
 
 const FILES = {
   sectors: 'sectors.json',
   professions: 'professions.json',
   speakers: 'speakers.json',
   interviews: 'interviews.json',
-  liveStreams: 'liveStreams.json',
   admin: 'admin.json',
   quiz: 'quiz.json',
 };
@@ -127,7 +126,7 @@ function createInitialRealStore(persisted, rawAdmin) {
 }
 
 /** İlişkileri çözülmüş (join edilmiş) hazır görünümler. */
-function buildViews({ sectors: sectorRows, professions: profRows, speakers: speakerRows, interviews: interviewRows, liveStreams: liveRows }) {
+function buildViews({ sectors: sectorRows, professions: profRows, speakers: speakerRows, interviews: interviewRows }) {
   const byId = (rows) => new Map(rows.map((r) => [r.id, r]));
   const sectors = byId(sectorRows);
   const speakers = byId(speakerRows);
@@ -156,10 +155,6 @@ function buildViews({ sectors: sectorRows, professions: profRows, speakers: spea
     professions: professionViews,
     speakers: speakerViews,
     interviews: interviewViews,
-    liveStreams: liveRows.map((l) => ({
-      ...l,
-      speaker: l.speakerId ? speakers.get(l.speakerId) : (l.speakerName ? { name: l.speakerName } : null),
-    })),
   };
 }
 
@@ -217,14 +212,17 @@ function mergedQuiz(baseQuiz, overrides, customSectors = []) {
     const existingScoredSectors = new Set(
       q.options.flatMap((opt) => Object.keys(opt.scores || {})),
     );
-    const dynamicOpts = customSectors
+    const dynamicOpts = (q.allowCustomSectors === false ? [] : customSectors)
       .filter((cs) => !existingScoredSectors.has(cs.id))
       .map((cs) => ({
-        label: buildAutoQuizOptionLabel(qIdx, cs.name),
-        scores: { [cs.id]: 2 },
+        label: q.customOptionTemplate?.replace('{sector}', cs.name) ?? buildAutoQuizOptionLabel(qIdx, cs.name),
+        scores: { [cs.id]: q.allowCustomSectors === true ? 3 : 2 },
       }));
 
-    const combinedOptions = [...q.options, ...dynamicOpts];
+    const neutral = q.options.at(-1)?.neutral ? q.options.at(-1) : null;
+    const combinedOptions = neutral
+      ? [...q.options.slice(0, -1), ...dynamicOpts, neutral]
+      : [...q.options, ...dynamicOpts];
     const oq = overrides?.questions?.[q.id];
     if (!oq) {
       return dynamicOpts.length ? { ...q, options: combinedOptions } : q;
@@ -264,7 +262,6 @@ function syncCache() {
 
   const adminInterviews = realStore.interviews;
   const adminSpeakers = realStore.speakers;
-  const adminLiveStreams = realStore.liveStreams;
   const sectorsById = new Map(allSectors.map((s) => [s.id, s]));
 
   const adminViews = buildViews({
@@ -272,7 +269,6 @@ function syncCache() {
     professions: allProfessions,
     speakers: adminSpeakers,
     interviews: adminInterviews,
-    liveStreams: adminLiveStreams,
   });
 
   adminViews.students = realStore.students.map((st) => ({
@@ -295,14 +291,12 @@ function syncCache() {
         professions: publicProfessions,
         speakers: adminSpeakers.filter((s) => publishedInterviews.some((i) => i.speakerId === s.id)),
         interviews: publishedInterviews,
-        liveStreams: adminLiveStreams,
       })
     : buildViews({
         sectors: allSectors,
         professions: publicProfessions,
         speakers: seedPool?.speakers ?? [],
         interviews: seedPool?.interviews ?? [],
-        liveStreams: seedPool?.liveStreams ?? [],
       });
 
   const publishedRealViews = adminInterviews
@@ -318,7 +312,6 @@ function syncCache() {
   cache.quiz = activeQuiz;
   cache.interviews = isReal ? publishedInterviews : (seedPool?.interviews ?? []);
   cache.speakers = isReal ? publicViews.speakers : (seedPool?.speakers ?? []);
-  cache.liveStreams = isReal ? realStore.liveStreams : (seedPool?.liveStreams ?? []);
   cache.views = publicViews;
   cache.adminViews = adminViews;
   cache.admin = {
@@ -350,11 +343,10 @@ function lockRealDataModeOnce() {
   // Daha önce gerçekleşen gerçek test tamamlamalarını koru.
   realStore.kpis.students = realStore.students.length;
 
-  // Tüm örnek (seed) röportajlar, konuşmacılar, canlı yayınlar ve sabit tanıtım sayıları tek seferlik silinir.
+  // Örnek röportajlar, konuşmacılar ve tanıtım sayıları kaldırılır.
   seedPool = {
     interviews: [],
     speakers: [],
-    liveStreams: [],
     promoText: null,
   };
 }
@@ -444,14 +436,13 @@ export async function loadData() {
   }
 
   seedPool = realStore.hasRealData
-    ? { interviews: [], speakers: [], liveStreams: [], promoText: null }
+    ? { interviews: [], speakers: [], promoText: null }
     : {
         interviews: raw.interviews.map((item) => ({
           ...item,
           ...(realStore.seedPlacements[item.id] || {}),
         })),
         speakers: raw.speakers,
-        liveStreams: raw.liveStreams,
         promoText: SEED_PROMO_TEXT,
       };
 
@@ -464,7 +455,6 @@ export async function loadData() {
     professions: raw.professions,
     speakers: [],
     interviews: [],
-    liveStreams: [],
     admin: raw.admin,
     quiz: raw.quiz,
     hasRealData: realStore.hasRealData,
@@ -813,58 +803,6 @@ export function removeStudent(id) {
   if (!cache || !realStore) return;
   realStore.students = realStore.students.filter((s) => s.id !== id);
   realStore.kpis.students = realStore.students.length;
-  persistRealStore();
-  syncCache();
-}
-
-/** Canlı yayın ekler, günceller, durumunu değiştirir veya kaldırır. */
-export function addLiveStream({ title, startsAt, time = '20:00', speakerName = '', status = 'scheduled', viewers = 0 }) {
-  if (!cache || !realStore) return null;
-
-  const { token } = nextUniqueToken();
-  const isoStarts = startsAt.includes('T') ? startsAt : `${startsAt}T${time || '20:00'}:00+03:00`;
-  const entry = {
-    id: `ls-real-${token}`,
-    title: String(title ?? '').trim(),
-    speakerId: null,
-    speakerName: String(speakerName ?? '').trim() || null,
-    startsAt: isoStarts,
-    status: ['live', 'scheduled', 'ended'].includes(status) ? status : 'scheduled',
-    viewers: Math.max(0, Number(viewers) || 0),
-  };
-
-  realStore.liveStreams.unshift(entry);
-  persistRealStore();
-  syncCache();
-  return cache.adminViews.liveStreams.find((l) => l.id === entry.id) ?? null;
-}
-
-export function updateLiveStream(id, patch = {}) {
-  if (!cache || !realStore) return null;
-  const item = realStore.liveStreams.find((l) => l.id === id);
-  if (!item) return null;
-
-  if (patch.title !== undefined) item.title = String(patch.title).trim() || item.title;
-  if (patch.speakerName !== undefined) item.speakerName = String(patch.speakerName).trim() || null;
-  if (patch.startsAt !== undefined) {
-    const time = patch.time || '20:00';
-    item.startsAt = patch.startsAt.includes('T') ? patch.startsAt : `${patch.startsAt}T${time}:00+03:00`;
-  }
-  if (patch.status && ['live', 'scheduled', 'ended'].includes(patch.status)) {
-    item.status = patch.status;
-  }
-  if (patch.viewers !== undefined) {
-    item.viewers = Math.max(0, Number(patch.viewers) || 0);
-  }
-
-  persistRealStore();
-  syncCache();
-  return cache.adminViews.liveStreams.find((l) => l.id === id) ?? null;
-}
-
-export function removeLiveStream(id) {
-  if (!cache || !realStore) return;
-  realStore.liveStreams = realStore.liveStreams.filter((l) => l.id !== id);
   persistRealStore();
   syncCache();
 }

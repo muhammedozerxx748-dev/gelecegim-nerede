@@ -1,9 +1,9 @@
-import { toggleTheme } from './ThemeToggle.js?v=46a065a8b77b';
-import { Navbar } from './Navbar.js?v=46a065a8b77b';
-import { Footer } from './Footer.js?v=46a065a8b77b';
-import { AdminSidebar } from './AdminSidebar.js?v=46a065a8b77b';
-import { AdminTopbar } from './AdminTopbar.js?v=46a065a8b77b';
-import { requestScroll } from '../router.js?v=46a065a8b77b';
+import { toggleTheme } from './ThemeToggle.js?v=a516e823d8f8';
+import { Navbar } from './Navbar.js?v=a516e823d8f8';
+import { Footer } from './Footer.js?v=a516e823d8f8';
+import { AdminSidebar } from './AdminSidebar.js?v=a516e823d8f8';
+import { AdminTopbar } from './AdminTopbar.js?v=a516e823d8f8';
+import { requestScroll } from '../router.js?v=a516e823d8f8';
 
 /**
  * İki ortak kabuk:
@@ -16,8 +16,7 @@ export function Layout({ kind, content, ctx, page }) {
     const videoCount = ctx.data.adminViews.interviews.length;
     const pendingVideos = ctx.data.adminViews.interviews.filter((i) => i.status === 'review').length;
     const pendingComments = (ctx.data.adminViews.comments || []).filter((c) => c.status === 'review').length;
-    const activeLives = ctx.data.adminViews.liveStreams.filter((l) => l.status !== 'ended').length;
-    const hasNotifications = pendingVideos > 0 || pendingComments > 0 || activeLives > 0;
+    const hasNotifications = pendingVideos > 0 || pendingComments > 0;
     return `
       <a class="skip-link" href="#main">İçeriğe geç</a>
       <div class="admin-shell" data-admin-shell>

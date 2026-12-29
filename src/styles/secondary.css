@@ -292,7 +292,10 @@
 /* ---------- Kariyer Testi ("Bana Hangi Alan Uyar?") ---------- */
 .quiz-page { max-width: 920px; }
 .quiz-intro { text-align: center; max-width: 640px; margin: 0 auto var(--space-6); }
+.quiz-intro h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
 .quiz-intro__desc { margin-top: var(--space-2); color: var(--color-text-soft); }
+.quiz-subject { margin-top: var(--space-5); color: var(--color-primary); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.quiz-subject + .quiz-question { margin-top: var(--space-2); }
 
 .quiz-box { max-width: 720px; margin-inline: auto; padding: var(--space-6); }
 .quiz-progress__top { display: flex; justify-content: space-between; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin-bottom: var(--space-2); }

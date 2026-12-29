@@ -1,5 +1,5 @@
-import { recordInterviewShare } from '../data/index.js?v=46a065a8b77b';
-import { esc } from '../utils.js?v=46a065a8b77b';
+import { recordInterviewShare } from '../data/index.js?v=a516e823d8f8';
+import { esc } from '../utils.js?v=a516e823d8f8';
 
 export function interviewShareUrl(slug, base) {
   const url = new URL(base);

@@ -1,7 +1,7 @@
-import { StubPanel } from '../components/StubPanel.js?v=46a065a8b77b';
-import { Button } from '../components/Button.js?v=46a065a8b77b';
+import { StubPanel } from '../components/StubPanel.js?v=a516e823d8f8';
+import { Button } from '../components/Button.js?v=a516e823d8f8';
 
-/** Plan dışı menü bağlantıları (Röportajlar, Yol Haritam, Canlı Yayınlar) için ortak sayfa. */
+/** Plan dışı menü bağlantıları (Röportajlar, Yol Haritam) için ortak sayfa. */
 export default {
   title: 'Yakında',
   render: ({ path }) =>

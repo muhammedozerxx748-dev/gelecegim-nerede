@@ -1,6 +1,6 @@
-import { addComment } from '../data/index.js?v=46a065a8b77b';
-import { databaseStatus, waitForRemoteWrites } from '../data/remoteStore.js?v=46a065a8b77b';
-import { esc } from '../utils.js?v=46a065a8b77b';
+import { addComment } from '../data/index.js?v=a516e823d8f8';
+import { databaseStatus, waitForRemoteWrites } from '../data/remoteStore.js?v=a516e823d8f8';
+import { esc } from '../utils.js?v=a516e823d8f8';
 
 export default {
   title: 'Geri Bildirim',

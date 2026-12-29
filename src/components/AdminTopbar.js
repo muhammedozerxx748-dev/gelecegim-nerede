@@ -1,8 +1,8 @@
-import { esc, formatLongDate } from '../utils.js?v=46a065a8b77b';
-import { icon } from '../assets/icons.js?v=46a065a8b77b';
-import { Button } from './Button.js?v=46a065a8b77b';
-import { ThemeToggle } from './ThemeToggle.js?v=46a065a8b77b';
-import { SearchBox } from './Navbar.js?v=46a065a8b77b';
+import { esc, formatLongDate } from '../utils.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { Button } from './Button.js?v=a516e823d8f8';
+import { ThemeToggle } from './ThemeToggle.js?v=a516e823d8f8';
+import { SearchBox } from './Navbar.js?v=a516e823d8f8';
 
 export function AdminTopbar({ title, crumbs = [], user = null, hasNotifications = false }) {
   const pathTrail = ['Yönetim', ...crumbs];
@@ -21,7 +21,6 @@ export function AdminTopbar({ title, crumbs = [], user = null, hasNotifications 
         ${ThemeToggle()}
         ${SearchBox({ id: 'admin-search', placeholder: 'Video, kullanıcı, kurum veya konuşmacı ara...', scope: 'admin' })}
         ${Button({ label: 'Yeni Röportaj Ekle', variant: 'accent', iconName: 'plus', attrs: 'data-action="new-interview"' })}
-        ${Button({ label: 'Canlı Yayın Oluştur', variant: 'primary', iconName: 'plus', attrs: 'data-action="new-live"' })}
         <button class="icon-btn" type="button" aria-label="Bildirimler" data-action="notifications">
           ${icon('bell')}
           <span class="icon-btn__dot" data-notification-dot ${hasNotifications ? '' : 'hidden'}></span>

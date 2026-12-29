@@ -130,6 +130,10 @@ export function scoreQuiz(quiz, sectors, professions, interviews, answers) {
     }))
     .sort((a, b) => b.score - a.score);
 
+  if (!ranked.length || ranked[0].score <= 0) {
+    return { topSector: null, secondSector: null, summaryText: '', ranked, matchingProfessions: [], recommendedInterviews: [] };
+  }
+
   const topSector = ranked[0].sector;
   const secondSector = ranked[1]?.score > 0 ? ranked[1].sector : null;
 

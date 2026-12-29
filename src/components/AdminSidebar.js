@@ -1,6 +1,6 @@
-import { esc } from '../utils.js?v=46a065a8b77b';
-import { icon } from '../assets/icons.js?v=46a065a8b77b';
-import { Logo } from './Logo.js?v=46a065a8b77b';
+import { esc } from '../utils.js?v=a516e823d8f8';
+import { icon } from '../assets/icons.js?v=a516e823d8f8';
+import { Logo } from './Logo.js?v=a516e823d8f8';
 
 export const ADMIN_NAV = [
   { key: 'overview', label: 'Genel Bakış', sub: '(Dashboard)', icon: 'grid' },
@@ -9,7 +9,6 @@ export const ADMIN_NAV = [
   { key: 'professions', label: 'Meslekler & Sektörler', icon: 'briefcase' },
   { key: 'students', label: 'Kullanıcı & Kurum Yönetimi', icon: 'users' },
   { key: 'tests', label: 'Kariyer Testleri & Analiz', icon: 'check-square' },
-  { key: 'live', label: 'Canlı Yayın Planlayıcı', icon: 'radio' },
   { key: 'comments', label: 'Yorumlar & Geri Bildirimler', icon: 'message' },
   { key: 'reports', label: 'Raporlar & Analitik', icon: 'bar-chart' },
   { key: 'settings', label: 'Sistem Ayarları', icon: 'settings' },

@@ -1,4 +1,4 @@
-import { databaseEnabled } from '../runtime-config.js?v=46a065a8b77b';
+import { databaseEnabled } from '../runtime-config.js?v=a516e823d8f8';
 
 let initialized = false;
 let revision = 0;
