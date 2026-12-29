@@ -7,18 +7,18 @@ import {
   localIsoDate,
   extractYouTubeId,
   getYouTubeThumbnail,
-} from '../utils.js';
-import { icon } from '../assets/icons.js';
-import { Button } from '../components/Button.js';
-import { Badge } from '../components/Badge.js';
-import { ChartCard } from '../components/ChartCard.js';
-import { DataTable } from '../components/DataTable.js';
-import { ADMIN_NAV } from '../components/AdminSidebar.js';
-import { StubPanel } from '../components/StubPanel.js';
-import { databaseStatus } from '../data/remoteStore.js';
-import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js';
-import { prepareCoverImage } from '../components/coverImage.js';
-import { normalize } from '../data/queries.js';
+} from '../utils.js?v=46a065a8b77b';
+import { icon } from '../assets/icons.js?v=46a065a8b77b';
+import { Button } from '../components/Button.js?v=46a065a8b77b';
+import { Badge } from '../components/Badge.js?v=46a065a8b77b';
+import { ChartCard } from '../components/ChartCard.js?v=46a065a8b77b';
+import { DataTable } from '../components/DataTable.js?v=46a065a8b77b';
+import { ADMIN_NAV } from '../components/AdminSidebar.js?v=46a065a8b77b';
+import { StubPanel } from '../components/StubPanel.js?v=46a065a8b77b';
+import { databaseStatus } from '../data/remoteStore.js?v=46a065a8b77b';
+import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js?v=46a065a8b77b';
+import { prepareCoverImage } from '../components/coverImage.js?v=46a065a8b77b';
+import { normalize } from '../data/queries.js?v=46a065a8b77b';
 import {
   addInterview,
   updateInterview,
@@ -40,7 +40,7 @@ import {
   saveAdminProfile,
   exportRealStoreSnapshot,
   initializeDatabase,
-} from '../data/index.js';
+} from '../data/index.js?v=46a065a8b77b';
 import {
   renderSpeakersSection,
   renderSpeakerModal,
@@ -64,7 +64,7 @@ import {
   renderNotificationsModal,
   triggerDownload,
   buildInterviewsCsv,
-} from './adminSections.js';
+} from './adminSections.js?v=46a065a8b77b';
 
 const MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 

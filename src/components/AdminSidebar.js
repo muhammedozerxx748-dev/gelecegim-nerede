@@ -1,6 +1,6 @@
-import { esc } from '../utils.js';
-import { icon } from '../assets/icons.js';
-import { Logo } from './Logo.js';
+import { esc } from '../utils.js?v=46a065a8b77b';
+import { icon } from '../assets/icons.js?v=46a065a8b77b';
+import { Logo } from './Logo.js?v=46a065a8b77b';
 
 export const ADMIN_NAV = [
   { key: 'overview', label: 'Genel Bakış', sub: '(Dashboard)', icon: 'grid' },

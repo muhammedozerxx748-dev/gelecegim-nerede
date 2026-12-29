@@ -1,13 +1,13 @@
-import { readRemoteState, queueRemoteState, recordRemoteMetric, initializeRemoteState } from './remoteStore.js';
-import { validateAll } from './schema.js';
-import { normalize } from './queries.js';
+import { readRemoteState, queueRemoteState, recordRemoteMetric, initializeRemoteState } from './remoteStore.js?v=46a065a8b77b';
+import { validateAll } from './schema.js?v=46a065a8b77b';
+import { normalize } from './queries.js?v=46a065a8b77b';
 import {
   localIsoDate,
   initials,
   extractYouTubeId,
   normalizeYouTubeUrl,
   getYouTubeThumbnail,
-} from '../utils.js';
+} from '../utils.js?v=46a065a8b77b';
 
 const FILES = {
   sectors: 'sectors.json',
@@ -422,7 +422,7 @@ export async function loadData() {
   const base = new URL('./', import.meta.url);
   const entries = await Promise.all(
     Object.entries(FILES).map(async ([key, file]) => {
-      const res = await fetch(new URL(file, base));
+      const res = await fetch(new URL(file, base), { cache: 'no-cache' });
       if (!res.ok) throw new Error(`${file} yüklenemedi (HTTP ${res.status})`);
       return [key, await res.json()];
     }),

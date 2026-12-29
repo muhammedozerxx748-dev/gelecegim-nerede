@@ -1,19 +1,19 @@
-import { initTheme } from './components/ThemeToggle.js';
-import { loadData } from './data/index.js';
-import { createRouter, takeScroll } from './router.js';
-import { Layout, mountLayout } from './components/Layout.js';
-import { esc } from './utils.js';
+import { initTheme } from './components/ThemeToggle.js?v=46a065a8b77b';
+import { loadData } from './data/index.js?v=46a065a8b77b';
+import { createRouter, takeScroll } from './router.js?v=46a065a8b77b';
+import { Layout, mountLayout } from './components/Layout.js?v=46a065a8b77b';
+import { esc } from './utils.js?v=46a065a8b77b';
 
-import HomePage from './pages/HomePage.js';
-import DetailPage from './pages/DetailPage.js';
-import InterviewPage from './pages/InterviewPage.js';
-import InterviewsPage from './pages/InterviewsPage.js';
-import QuizPage from './pages/QuizPage.js';
-import SearchPage from './pages/SearchPage.js';
-import AdminPage from './pages/AdminPage.js';
-import NotFoundPage from './pages/NotFoundPage.js';
-import StyleGuidePage from './pages/StyleGuidePage.js';
-import FeedbackPage from './pages/FeedbackPage.js';
+import HomePage from './pages/HomePage.js?v=46a065a8b77b';
+import DetailPage from './pages/DetailPage.js?v=46a065a8b77b';
+import InterviewPage from './pages/InterviewPage.js?v=46a065a8b77b';
+import InterviewsPage from './pages/InterviewsPage.js?v=46a065a8b77b';
+import QuizPage from './pages/QuizPage.js?v=46a065a8b77b';
+import SearchPage from './pages/SearchPage.js?v=46a065a8b77b';
+import AdminPage from './pages/AdminPage.js?v=46a065a8b77b';
+import NotFoundPage from './pages/NotFoundPage.js?v=46a065a8b77b';
+import StyleGuidePage from './pages/StyleGuidePage.js?v=46a065a8b77b';
+import FeedbackPage from './pages/FeedbackPage.js?v=46a065a8b77b';
 
 /** Rota tablosu. layout: 'public' (varsayılan) | 'admin' (sayfanın `layout` alanından gelir). */
 const routes = [

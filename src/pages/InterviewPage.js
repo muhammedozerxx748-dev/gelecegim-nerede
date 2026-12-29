@@ -1,12 +1,12 @@
-import { esc, formatDuration, formatViews, formatDate, formatClock, initials } from '../utils.js';
-import { icon } from '../assets/icons.js';
-import { Button } from '../components/Button.js';
-import { Badge } from '../components/Badge.js';
-import { InterviewCard } from '../components/Card.js';
-import { VideoPlayer, buildChapters, mountVideoPlayer } from '../components/VideoPlayer.js';
-import { getRelatedInterviews } from '../data/queries.js';
-import { recordInterviewView } from '../data/index.js';
-import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js';
+import { esc, formatDuration, formatViews, formatDate, formatClock, initials } from '../utils.js?v=46a065a8b77b';
+import { icon } from '../assets/icons.js?v=46a065a8b77b';
+import { Button } from '../components/Button.js?v=46a065a8b77b';
+import { Badge } from '../components/Badge.js?v=46a065a8b77b';
+import { InterviewCard } from '../components/Card.js?v=46a065a8b77b';
+import { VideoPlayer, buildChapters, mountVideoPlayer } from '../components/VideoPlayer.js?v=46a065a8b77b';
+import { getRelatedInterviews } from '../data/queries.js?v=46a065a8b77b';
+import { recordInterviewView } from '../data/index.js?v=46a065a8b77b';
+import { ShareInterview, shareInterviewFromButton } from '../components/ShareInterview.js?v=46a065a8b77b';
 
 export default {
   title: 'Röportaj Detayı',

@@ -1,12 +1,12 @@
-import { esc, formatCount, formatViews, formatDate, initials, localIsoDate } from '../utils.js';
-import { icon } from '../assets/icons.js';
-import { Button } from '../components/Button.js';
-import { Badge, Chip } from '../components/Badge.js';
-import { ChartCard } from '../components/ChartCard.js';
-import { DataTable } from '../components/DataTable.js';
-import { normalize, getQuizReasons } from '../data/queries.js';
-import { databaseStatus } from '../data/remoteStore.js';
-import { QuizExplanation } from '../components/QuizExplanation.js';
+import { esc, formatCount, formatViews, formatDate, initials, localIsoDate } from '../utils.js?v=46a065a8b77b';
+import { icon } from '../assets/icons.js?v=46a065a8b77b';
+import { Button } from '../components/Button.js?v=46a065a8b77b';
+import { Badge, Chip } from '../components/Badge.js?v=46a065a8b77b';
+import { ChartCard } from '../components/ChartCard.js?v=46a065a8b77b';
+import { DataTable } from '../components/DataTable.js?v=46a065a8b77b';
+import { normalize, getQuizReasons } from '../data/queries.js?v=46a065a8b77b';
+import { databaseStatus } from '../data/remoteStore.js?v=46a065a8b77b';
+import { QuizExplanation } from '../components/QuizExplanation.js?v=46a065a8b77b';
 
 
 

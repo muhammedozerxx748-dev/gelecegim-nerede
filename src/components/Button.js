@@ -1,5 +1,5 @@
-import { esc } from '../utils.js';
-import { icon } from '../assets/icons.js';
+import { esc } from '../utils.js?v=46a065a8b77b';
+import { icon } from '../assets/icons.js?v=46a065a8b77b';
 
 /**
  * Buton / bağlantı-buton.

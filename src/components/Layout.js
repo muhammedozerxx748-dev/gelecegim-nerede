@@ -1,9 +1,9 @@
-import { toggleTheme } from './ThemeToggle.js';
-import { Navbar } from './Navbar.js';
-import { Footer } from './Footer.js';
-import { AdminSidebar } from './AdminSidebar.js';
-import { AdminTopbar } from './AdminTopbar.js';
-import { requestScroll } from '../router.js';
+import { toggleTheme } from './ThemeToggle.js?v=46a065a8b77b';
+import { Navbar } from './Navbar.js?v=46a065a8b77b';
+import { Footer } from './Footer.js?v=46a065a8b77b';
+import { AdminSidebar } from './AdminSidebar.js?v=46a065a8b77b';
+import { AdminTopbar } from './AdminTopbar.js?v=46a065a8b77b';
+import { requestScroll } from '../router.js?v=46a065a8b77b';
 
 /**
  * İki ortak kabuk:

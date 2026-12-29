@@ -1,4 +1,4 @@
-import { esc } from '../utils.js';
+import { esc } from '../utils.js?v=46a065a8b77b';
 
 /** tone: neutral | success | warning | primary | accent | glass */
 export function Badge(label, tone = 'neutral') {

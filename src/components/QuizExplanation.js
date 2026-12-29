@@ -1,4 +1,4 @@
-import { esc } from '../utils.js';
+import { esc } from '../utils.js?v=46a065a8b77b';
 
 export function QuizExplanation(reasons, { preview = false } = {}) {
   return `<div class="quiz-explanation">

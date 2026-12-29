@@ -7,9 +7,9 @@ import {
   extractYouTubeId,
   normalizeYouTubeUrl,
   getYouTubeEmbedUrl,
-} from '../utils.js';
-import { icon } from '../assets/icons.js';
-import { loadYouTubePlayerApi } from './youtubePlayer.js';
+} from '../utils.js?v=46a065a8b77b';
+import { icon } from '../assets/icons.js?v=46a065a8b77b';
+import { loadYouTubePlayerApi } from './youtubePlayer.js?v=46a065a8b77b';
 
 /** Röportaj süresine orantılı standart bölüm zaman damgaları (saniye). */
 export function buildChapters(interview) {

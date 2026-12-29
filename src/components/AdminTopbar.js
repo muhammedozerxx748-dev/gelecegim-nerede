@@ -1,8 +1,8 @@
-import { esc, formatLongDate } from '../utils.js';
-import { icon } from '../assets/icons.js';
-import { Button } from './Button.js';
-import { ThemeToggle } from './ThemeToggle.js';
-import { SearchBox } from './Navbar.js';
+import { esc, formatLongDate } from '../utils.js?v=46a065a8b77b';
+import { icon } from '../assets/icons.js?v=46a065a8b77b';
+import { Button } from './Button.js?v=46a065a8b77b';
+import { ThemeToggle } from './ThemeToggle.js?v=46a065a8b77b';
+import { SearchBox } from './Navbar.js?v=46a065a8b77b';
 
 export function AdminTopbar({ title, crumbs = [], user = null, hasNotifications = false }) {
   const pathTrail = ['Yönetim', ...crumbs];

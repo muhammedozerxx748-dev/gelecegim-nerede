@@ -1,4 +1,4 @@
-import { esc } from '../utils.js';
+import { esc } from '../utils.js?v=46a065a8b77b';
 
 /** Marka logosu: simge (SVG) + yazı. variant: 'light' (açık zemin) | 'dark' (koyu zemin). */
 export function Logo({ variant = 'light', href = '#/', subtitle = 'KARİYER KEŞİF PLATFORMU', iconSize = 44 } = {}) {
