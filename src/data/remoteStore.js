@@ -67,6 +67,11 @@ export function queueRemoteState(state) {
   });
 }
 
+export async function waitForRemoteWrites() {
+  await pending;
+  return { enabled: databaseEnabled, initialized, error: failure };
+}
+
 export function recordRemoteMetric(event) {
   if (!databaseEnabled || !initialized || failure) return;
   fetch('/api/metrics', {

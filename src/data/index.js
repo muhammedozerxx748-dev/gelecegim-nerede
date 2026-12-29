@@ -107,6 +107,7 @@ function createInitialRealStore(persisted, rawAdmin) {
       persisted?.adminUser && typeof persisted.adminUser === 'object'
         ? { ...persisted.adminUser }
         : null,
+    adminProfileVersion: Number(persisted?.adminProfileVersion) || 0,
     kpis: {
       students: students.length || (lockedReal ? Number(persisted?.kpis?.students) || 0 : 0),
       completedTests: Number(persisted?.kpis?.completedTests) || 0,
@@ -280,7 +281,8 @@ function syncCache() {
   }));
   adminViews.comments = realStore.comments.map((cm) => ({
     ...cm,
-    interview: adminViews.interviews.find((i) => i.id === cm.interviewId) ?? null,
+    interview: adminViews.interviews.find((i) => i.id === cm.interviewId)
+      ?? seedPool?.interviews.find((i) => i.id === cm.interviewId) ?? null,
   }));
 
   const publishedInterviews = adminInterviews.filter((i) => i.status === 'published');
@@ -433,6 +435,13 @@ export async function loadData() {
   const remoteState = await readRemoteState();
   const persisted = remoteState ?? readPersistedStore();
   realStore = createInitialRealStore(persisted, raw.admin);
+  if (realStore.adminProfileVersion < 1) {
+    if (realStore.adminUser) {
+      realStore.adminUser = { ...realStore.adminUser, name: 'Muhammed Özer', initials: 'MÖ' };
+    }
+    realStore.adminProfileVersion = 1;
+    if (persisted) persistRealStore();
+  }
 
   seedPool = realStore.hasRealData
     ? { interviews: [], speakers: [], liveStreams: [], promoText: null }
@@ -868,7 +877,7 @@ export function addComment({ author, school = '', interviewId = '', text, status
   if (!cleanAuthor || !cleanText) return null;
 
   const { token } = nextUniqueToken();
-  realStore.comments.unshift({
+  const comment = {
     id: `cm-real-${token}`,
     author: cleanAuthor,
     school: String(school ?? '').trim(),
@@ -876,8 +885,12 @@ export function addComment({ author, school = '', interviewId = '', text, status
     text: cleanText,
     status: status === 'approved' ? 'approved' : 'review',
     createdAt: localIsoDate(),
-  });
-  persistRealStore();
+  };
+  realStore.comments.unshift(comment);
+  if (!persistRealStore()) {
+    realStore.comments.shift();
+    return null;
+  }
   syncCache();
   return cache.adminViews.comments;
 }
@@ -953,6 +966,7 @@ export function exportRealStoreSnapshot() {
     professionEdits: { ...realStore.professionEdits },
     quizOverrides: realStore.quizOverrides,
     adminUser: realStore.adminUser,
+    adminProfileVersion: realStore.adminProfileVersion,
     interviews: [...realStore.interviews],
     speakers: [...realStore.speakers],
     customSectors: [...realStore.sectors],

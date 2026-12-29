@@ -13,6 +13,7 @@ import SearchPage from './pages/SearchPage.js';
 import AdminPage from './pages/AdminPage.js';
 import NotFoundPage from './pages/NotFoundPage.js';
 import StyleGuidePage from './pages/StyleGuidePage.js';
+import FeedbackPage from './pages/FeedbackPage.js';
 
 /** Rota tablosu. layout: 'public' (varsayılan) | 'admin' (sayfanın `layout` alanından gelir). */
 const routes = [
@@ -22,6 +23,7 @@ const routes = [
   { path: '/roportaj/:slug', page: InterviewPage },
   { path: '/test', page: QuizPage },
   { path: '/ara', page: SearchPage },
+  { path: '/geri-bildirim', page: FeedbackPage },
   { path: '/admin/:section?', page: AdminPage },
   { path: '/stil', page: StyleGuidePage }, // geliştirici sayfası
 ];

@@ -11,6 +11,7 @@ export function Footer() {
           <a href="#/alan">Meslekler</a>
           <a href="#/roportajlar">Röportajlar</a>
           <a href="#/test">Kariyer Testi</a>
+          <a href="#/geri-bildirim">Geri Bildirim</a>
         </nav>
         <p class="footer__copy">© ${year} Geleceğim Nerede? • Herkes için ücretsiz kariyer keşfi ve röportaj platformu.</p>
       </div>

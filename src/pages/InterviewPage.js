@@ -75,6 +75,7 @@ export default {
               </ul>
 
               <p class="interview-header__desc">${esc(interview.description)}</p>
+              <a class="link-btn" href="#/geri-bildirim?roportaj=${encodeURIComponent(interview.id)}">Bu röportaj hakkında geri bildirim ver</a>
 
               <div class="chapters">
                 <h2 class="chapters__title">Röportaj Bölümleri</h2>
